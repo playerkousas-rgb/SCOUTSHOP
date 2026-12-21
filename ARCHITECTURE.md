@@ -1,6 +1,6 @@
 # ARCHITECTURE.md — 童軍價錢追蹤(D1 設計地圖)
 
-> 版本 v1.3 · © SCOUT SYSTEM · 架構有變先更新呢份。
+> 版本 v1.4 · © SCOUT SYSTEM · 架構有變先更新呢份。
 
 ## 一句定位
 
@@ -13,7 +13,10 @@
 
 ```
 store.scout.org.hk(資料來源)
-      │  scraper/(Playwright,只喺 GitHub Actions 行)
+      │  scraper/(純 HTTP fetch,零依賴,只喺 GitHub Actions 行;本機可補跑)
+      │    1. 分類掃描(12 類第 1 頁;件數基準:用戶 2026-12-21 核實 = 144 件)
+      │    2. 已知貨品逐一查詳情頁(收合貨都查到最新價)
+      │    3. SCRAPE_FULL=1 時:even ID 2–2700 詳情頁掃描,補齊「載入更多」收合嘅貨
       ▼
 public/data/catalog.json(累積目錄:每件貨最新價/貨號/第一次見到/最近出現)
 public/data/history.json(每日記錄:每個日期嘅改價/新貨事件)
@@ -21,7 +24,7 @@ public/data/history.json(每日記錄:每個日期嘅改價/新貨事件)
       ▼
 next build(靜態匯出 out/)→ Vercel
       ▼
-瀏覽器:page.tsx build 時讀 JSON → SSR HTML;互動(client)只做篩選/搜尋/詳情
+瀏覽器:page.tsx build 時讀 JSON → SSR HTML;互動(client)只做篩選/搜尋/詳情/CSV 下載
 ```
 
 ## 入口
@@ -46,16 +49,18 @@ next build(靜態匯出 out/)→ Vercel
 | `components/SinceOrigin.tsx` | 原點至今:日期軸+日期選擇器揀日;全歷史事件重放 `priceAt(date)` 計任何一日嘅價,淨變化表 |
 | `components/ProductDetail.tsx` | 單件貨改價記錄 modal(Esc/點背景關閉) |
 | `lib/types.ts` | JSON 資料形狀 + 顯示格式化 |
-| `scraper/scrape.mjs` | 抓取編排:自動發現網站 JSON API 重播,失敗 fallback 逐頁 DOM |
-| `scraper/extract.mjs` | 純 DOM 抽取(jsdom,單測覆蓋) |
+| `scraper/scrape.mjs` | 抓取編排(純 fetch):分類掃描→已知貨詳情檢查→(FULL)ID 掃描;CF/失敗率守門;核數對照 144 |
+| `scraper/extract-http.mjs` | 純字串抽取:詳情頁(名/貨號/規格/價)、列表卡(合併圖連結+名連結)、CF/無效頁偵測 |
 | `scraper/diff.mjs` | 純比對/合併/保護邏輯(單測覆蓋) |
 
 ## 資料源與跨系統依賴
 
 - **store.scout.org.hk**:唯一資料來源;抓取頻率每日一次,單線程逐頁,唔會狂打。
 - **GitHub Actions**(`.github/workflows/daily-scrape.yml`):排程 `0 1 * * *`(香港 09:00);
-  需要 repo 准「Read and write permissions」先可以 commit 資料。
-- **Vercel**:純靜態托管,零 runtime 依賴。
+  需要 repo 准「Read and write permissions」先可以 commit 資料。workflow_dispatch 有 `baseline`/`full` 兩個掣。
+- **Cloudflare 事實(2026-12-21)**:headless 瀏覽器(Playwright)必定被挑戰;純文字抓取暢通。
+  所以 scraper 唔用任何瀏覽器;如 runner IP 被擋,後備 = 本機 `node scrape.mjs` + git push。
+- **Vercel**:純靜態托管,零 runtime 依賴。「立即更新」掣 = 開 Actions 頁手動 Run(公眾可用,零 token)。
 
 ## 護歷史規則(scraper/diff.mjs)
 
@@ -64,5 +69,5 @@ next build(靜態匯出 out/)→ Vercel
 
 ## 版本/版權
 
-- 版本:package.json `1.3.0` ↔ 頁尾 `v1.3`(改版兩處一齊改)。
+- 版本:package.json `1.4.0` ↔ 頁尾 `v1.4`(改版兩處一齊改)。
 - 版權:meta `copyright` + 可見頁尾 `© SCOUT SYSTEM · COPYRIGHT SCOUT SYSTEM` + 本檔註記(W1)。

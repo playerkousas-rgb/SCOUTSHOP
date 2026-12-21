@@ -1,91 +1,1170 @@
 {
   "updatedAt": "2026-12-21T09:30:00Z",
-  "note": "部分基準:84 件為 SSR 頁面可達範圍(全站列表第1頁 + sort=newest/popular + categoryId 1/2/3/19 各第1頁);分頁係 client-side,全量要靠 ID 空間掃描(v1.4)。apiTotal 未知。",
-  "stats": { "scraped": 84, "known": 84, "missingToday": 0, "apiTotal": null },
+  "note": "部分基準:86 件為 SSR 頁面可達範圍(全站列表第1頁 + sort=newest/popular + categoryId 1/2/3/19 各第1頁);分頁係 client-side,全量要靠 ID 空間掃描(v1.4)。apiTotal 未知。",
+  "stats": {
+    "scraped": 86,
+    "known": 86,
+    "missingToday": 0,
+    "apiTotal": null
+  },
   "products": [
-    { "id": 4, "sku": "01006", "name": "棕色制服皮帶", "label": "制服皮帶", "categories": ["制服配件"], "price": 65, "image": "https://store.scout.org.hk/images/01006/01_thumb.webp", "url": "https://store.scout.org.hk/products/4", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 6, "sku": "01008", "name": "棕色頭層皮制服皮帶", "label": "頭層皮皮帶", "categories": ["制服配件"], "price": 200, "image": "https://store.scout.org.hk/images/01008/01_thumb.webp", "url": "https://store.scout.org.hk/products/6", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 10, "sku": "01012", "name": "深綠色棉質長襪", "label": "棉質長襪", "categories": ["制服配件"], "price": 30, "image": "https://store.scout.org.hk/images/01012/01_thumb.webp", "url": "https://store.scout.org.hk/products/10", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 12, "sku": "01013", "name": "深綠色羊毛長襪", "label": "羊毛長襪", "categories": ["制服配件"], "price": 42, "image": "https://store.scout.org.hk/images/01013/01_thumb.webp", "url": "https://store.scout.org.hk/products/12", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 14, "sku": "01014", "name": "黑色棉質短襪", "label": "棉質短襪", "categories": ["制服配件"], "price": 15, "image": "https://store.scout.org.hk/images/01014/01_thumb.webp", "url": "https://store.scout.org.hk/products/14", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 16, "sku": "01015", "name": "黑色成人制服皮鞋", "label": "成人皮鞋", "categories": ["制服配件"], "price": 385, "image": "https://store.scout.org.hk/images/01015/01_thumb.webp", "url": "https://store.scout.org.hk/products/16", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 18, "sku": "01016", "name": "深藍色棉質長襪", "label": "棉質長襪", "categories": ["制服配件"], "price": 30, "image": "https://store.scout.org.hk/images/01016/01_thumb.webp", "url": "https://store.scout.org.hk/products/18", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 24, "sku": "01021", "name": "黑色童裝制服皮鞋", "label": "童裝皮鞋", "categories": ["制服配件"], "price": 245, "image": "https://store.scout.org.hk/images/01021/01_thumb.webp", "url": "https://store.scout.org.hk/products/24", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 30, "sku": "01025", "name": "海童軍帽", "label": "海童軍", "categories": ["制服配件"], "price": 259, "image": "https://store.scout.org.hk/images/01025/01_thumb.webp", "url": "https://store.scout.org.hk/products/30", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 32, "sku": "01026", "name": "海童軍男領袖帽", "label": "海童軍領袖", "categories": ["制服配件"], "price": 415, "image": "https://store.scout.org.hk/images/01026/01_thumb.webp", "url": "https://store.scout.org.hk/products/32", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 34, "sku": "01027", "name": "海童軍女領袖帽", "label": "海童軍領袖", "categories": ["制服配件"], "price": 289, "image": "https://store.scout.org.hk/images/01027/01_thumb.webp", "url": "https://store.scout.org.hk/products/34", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 36, "sku": "01031", "name": "頭層皮巾圈", "label": "可調校大小", "categories": ["制服配件"], "price": 19, "image": "https://store.scout.org.hk/images/01031/01_thumb.webp", "url": "https://store.scout.org.hk/products/36", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 40, "sku": "01033", "name": "海童軍帽帶", "label": "海童軍", "categories": ["制服配件"], "price": 12, "image": "https://store.scout.org.hk/images/01033/01_thumb.webp", "url": "https://store.scout.org.hk/products/40", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 46, "sku": "01037", "name": "會員章", "label": "基本徽章", "categories": ["基本徽章"], "price": 6, "image": "https://store.scout.org.hk/images/01037/01_thumb.webp", "url": "https://store.scout.org.hk/products/46", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 48, "sku": "01038", "name": "香港章", "label": "基本徽章", "categories": ["基本徽章"], "price": 6, "image": "https://store.scout.org.hk/images/01038/01_thumb.webp", "url": "https://store.scout.org.hk/products/48", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 58, "sku": "01046", "name": "戶外活動帽", "label": "戶外活動服飾", "categories": ["戶外活動服裝"], "price": 39, "image": "https://store.scout.org.hk/images/01046/01_thumb.webp", "url": "https://store.scout.org.hk/products/58", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 60, "sku": "01047", "name": "戶外活動尼龍腰帶 - 圓形扣", "label": "戶外活動服飾", "categories": ["戶外活動服裝"], "price": 55, "image": "https://store.scout.org.hk/images/01047/01_thumb.webp", "url": "https://store.scout.org.hk/products/60", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 62, "sku": "01048", "name": "戶外活動尼龍腰帶 - 半圓形扣", "label": "戶外活動服飾", "categories": ["戶外活動服裝"], "price": 55, "image": "https://store.scout.org.hk/images/01048/01_thumb.webp", "url": "https://store.scout.org.hk/products/62", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 64, "sku": "01051", "name": "橄欖綠色半截裙", "label": "半截裙", "categories": ["童軍制服"], "price": 89, "image": "https://store.scout.org.hk/images/01051/01_thumb.webp", "url": "https://store.scout.org.hk/products/64", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 70, "sku": "01062", "name": "幼童軍塑膠巾圈", "label": "巾圈", "categories": ["制服配件"], "price": 4, "image": "https://store.scout.org.hk/images/01062/01_thumb.webp", "url": "https://store.scout.org.hk/products/70", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 72, "sku": "01069", "name": "海童軍白色短袖恤衫", "label": "短袖恤衫", "categories": ["童軍制服"], "price": 109, "image": "https://store.scout.org.hk/images/01069/01_thumb.webp", "url": "https://store.scout.org.hk/products/72", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 74, "sku": "01070", "name": "深藍色短褲", "label": "短褲", "categories": ["童軍制服"], "price": 129, "image": "https://store.scout.org.hk/images/01070/01_thumb.webp", "url": "https://store.scout.org.hk/products/74", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 76, "sku": "01071", "name": "深藍色領呔", "label": "領呔", "categories": ["制服配件"], "price": 39, "image": "https://store.scout.org.hk/images/01071/01_thumb.webp", "url": "https://store.scout.org.hk/products/76", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 78, "sku": "01072", "name": "黑色領呔", "label": "領呔", "categories": ["制服配件"], "price": 39, "image": "https://store.scout.org.hk/images/01072/01_thumb.webp", "url": "https://store.scout.org.hk/products/78", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 82, "sku": "01074", "name": "深藍色弓字褶裙褲", "label": "弓字褶裙褲", "categories": ["童軍制服"], "price": 129, "image": "https://store.scout.org.hk/images/01074/01_thumb.webp", "url": "https://store.scout.org.hk/products/82", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 84, "sku": "01075", "name": "深藍色長褲", "label": "長褲", "categories": ["童軍制服"], "price": 149, "image": "https://store.scout.org.hk/images/01075/01_thumb.webp", "url": "https://store.scout.org.hk/products/84", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 86, "sku": "01076", "name": "空童軍淺藍色短袖恤衫", "label": "短袖恤衫", "categories": ["童軍制服"], "price": 175, "image": "https://store.scout.org.hk/images/01076/01_thumb.webp", "url": "https://store.scout.org.hk/products/86", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 88, "sku": "01077", "name": "戶外活動長袖恤衫", "label": "戶外活動服飾", "categories": ["戶外活動服裝"], "price": 165, "image": "https://store.scout.org.hk/images/01077/01_thumb.webp", "url": "https://store.scout.org.hk/products/88", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 90, "sku": "01078", "name": "戶外活動綠色長褲", "label": "戶外活動服飾", "categories": ["戶外活動服裝"], "price": 125, "image": "https://store.scout.org.hk/images/01078/01_thumb.webp", "url": "https://store.scout.org.hk/products/90", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 94, "sku": "01080", "name": "深藍色半截裙", "label": "半截裙", "categories": ["童軍制服"], "price": 96, "image": "https://store.scout.org.hk/images/01080/01_thumb.webp", "url": "https://store.scout.org.hk/products/94", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 142, "sku": "01137", "name": "童軍外套", "label": "童裝外套", "categories": ["童軍制服"], "price": 318, "image": "https://store.scout.org.hk/images/01137/01_thumb.webp", "url": "https://store.scout.org.hk/products/142", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 144, "sku": "01138", "name": "童軍外套", "label": "成人外套", "categories": ["童軍制服"], "price": 348, "image": "https://store.scout.org.hk/images/01138/01_thumb.webp", "url": "https://store.scout.org.hk/products/144", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 152, "sku": "01151", "name": "杏色短袖恤衫", "label": "男裝恤衫", "categories": ["童軍制服"], "price": 95, "image": "https://store.scout.org.hk/images/01151/01_thumb.webp", "url": "https://store.scout.org.hk/products/152", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 154, "sku": "01152", "name": "杏色短袖恤衫", "label": "女裝恤衫", "categories": ["童軍制服"], "price": 95, "image": "https://store.scout.org.hk/images/01152/01_thumb.webp", "url": "https://store.scout.org.hk/products/154", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 156, "sku": "01153", "name": "杏色長袖恤衫", "label": "男裝恤衫", "categories": ["童軍制服"], "price": 109, "image": "https://store.scout.org.hk/images/01153/01_thumb.webp", "url": "https://store.scout.org.hk/products/156", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 158, "sku": "01154", "name": "杏色長袖恤衫", "label": "女裝恤衫", "categories": ["童軍制服"], "price": 109, "image": "https://store.scout.org.hk/images/01154/01_thumb.webp", "url": "https://store.scout.org.hk/products/158", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 160, "sku": "01155", "name": "橄欖綠色短褲", "label": "短褲", "categories": ["童軍制服"], "price": 79, "image": "https://store.scout.org.hk/images/01155/01_thumb.webp", "url": "https://store.scout.org.hk/products/160", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 162, "sku": "01156", "name": "橄欖綠色弓字褶裙褲", "label": "弓字褶裙褲", "categories": ["童軍制服"], "price": 79, "image": "https://store.scout.org.hk/images/01156/01_thumb.webp", "url": "https://store.scout.org.hk/products/162", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 164, "sku": "01157", "name": "橄欖綠色長褲", "label": "男裝長褲", "categories": ["童軍制服"], "price": 119, "image": "https://store.scout.org.hk/images/01157/01_thumb.webp", "url": "https://store.scout.org.hk/products/164", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 168, "sku": "01171", "name": "男幼童軍布帽", "label": "男幼童軍", "categories": ["童軍制服"], "price": 50, "image": "https://store.scout.org.hk/images/01171/01_thumb.webp", "url": "https://store.scout.org.hk/products/168", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 170, "sku": "01172", "name": "女幼童軍布帽", "label": "女幼童軍", "categories": ["童軍制服"], "price": 50, "image": "https://store.scout.org.hk/images/01172/01_thumb.webp", "url": "https://store.scout.org.hk/products/170", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 172, "sku": "01181", "name": "童軍深綠色軟帽", "label": "欖形軟帽", "categories": ["童軍制服"], "price": 80, "image": "https://store.scout.org.hk/images/01181/01_thumb.webp", "url": "https://store.scout.org.hk/products/172", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 174, "sku": "01182", "name": "深資童軍棗紅色軟帽", "label": "欖形軟帽", "categories": ["童軍制服"], "price": 85, "image": "https://store.scout.org.hk/images/01182/01_thumb.webp", "url": "https://store.scout.org.hk/products/174", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 768, "sku": "04504", "name": "童軍隊色章: 牡牛", "label": "識別章", "price": 3.5, "image": "https://store.scout.org.hk/images/04504/01_thumb.webp", "url": "https://store.scout.org.hk/products/768", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 770, "sku": "04505", "name": "童軍隊色章: 哈巴狗", "label": "識別章", "price": 3.5, "image": "https://store.scout.org.hk/images/04505/01_thumb.webp", "url": "https://store.scout.org.hk/products/770", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 772, "sku": "04506", "name": "童軍隊色章: 杜鵑", "label": "識別章", "price": 3.5, "image": "https://store.scout.org.hk/images/04506/01_thumb.webp", "url": "https://store.scout.org.hk/products/772", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 774, "sku": "04507", "name": "童軍隊色章: 鷸(麻鷸)", "label": "識別章", "price": 3.5, "image": "https://store.scout.org.hk/images/04507/01_thumb.webp", "url": "https://store.scout.org.hk/products/774", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 776, "sku": "04508", "name": "童軍隊色章: 眼鏡蛇", "label": "識別章", "price": 3.5, "image": "https://store.scout.org.hk/images/04508/01_thumb.webp", "url": "https://store.scout.org.hk/products/776", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 778, "sku": "04509", "name": "童軍隊色章: 鷹", "label": "識別章", "price": 3.5, "image": "https://store.scout.org.hk/images/04509/01_thumb.webp", "url": "https://store.scout.org.hk/products/778", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 780, "sku": "04510", "name": "童軍隊色章: 鷹(獵鷹)", "label": "識別章", "price": 3.5, "image": "https://store.scout.org.hk/images/04510/01_thumb.webp", "url": "https://store.scout.org.hk/products/780", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 932, "sku": "07001", "name": "香港帶", "label": "一般旅團用品", "categories": ["基本徽章"], "price": 6, "image": "https://store.scout.org.hk/images/07001/01_thumb.webp", "url": "https://store.scout.org.hk/products/932", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 1024, "sku": "07071", "name": "紅色副團長帽章", "label": "識別章", "price": 33, "image": "https://store.scout.org.hk/images/07071/01_thumb.webp", "url": "https://store.scout.org.hk/products/1024", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 1026, "sku": "07072", "name": "綠色團長帽章", "label": "識別章", "price": 33, "image": "https://store.scout.org.hk/images/07072/01_thumb.webp", "url": "https://store.scout.org.hk/products/1026", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 1028, "sku": "07073", "name": "淺藍色旅長帽章", "label": "識別章", "price": 33, "image": "https://store.scout.org.hk/images/07073/01_thumb.webp", "url": "https://store.scout.org.hk/products/1028", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 1030, "sku": "07074", "name": "灰色總部領袖、地域領袖、區領袖帽章", "label": "識別章", "price": 33, "image": "https://store.scout.org.hk/images/07074/01_thumb.webp", "url": "https://store.scout.org.hk/products/1030", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 1032, "sku": "07075", "name": "啡色會務委員帽章", "label": "識別章", "price": 33, "image": "https://store.scout.org.hk/images/07075/01_thumb.webp", "url": "https://store.scout.org.hk/products/1032", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 1644, "sku": "14008", "name": "白色棉繩", "label": "長度: 20呎", "price": 19, "image": "https://store.scout.org.hk/images/14008/01_thumb.webp", "url": "https://store.scout.org.hk/products/1644", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 1668, "sku": "14049", "name": "紙定向控制點標誌", "label": "呎寸 : 127 x 380 mm", "price": 7, "image": "https://store.scout.org.hk/images/14049/01_thumb.webp", "url": "https://store.scout.org.hk/products/1668", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 1836, "sku": "22104", "name": "童軍短袖反領活動服 (童裝)", "label": "戶外活動服飾", "categories": ["戶外活動服裝"], "price": 99, "image": "https://store.scout.org.hk/images/22104/01_thumb.webp", "url": "https://store.scout.org.hk/products/1836", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 1838, "sku": "22105", "name": "童軍短袖反領活動服", "label": "戶外活動服飾", "categories": ["戶外活動服裝"], "price": 99, "image": "https://store.scout.org.hk/images/22105/01_thumb.webp", "url": "https://store.scout.org.hk/products/1838", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 1858, "sku": "22293", "name": "童軍徽防曬帽", "label": "戶外活動服飾", "categories": ["戶外活動服裝"], "price": 95, "image": "https://store.scout.org.hk/images/22293/01_thumb.webp", "url": "https://store.scout.org.hk/products/1858", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 1898, "sku": "23021", "name": "九龍地域章", "label": "地域章", "categories": ["基本徽章"], "price": 3.5, "image": "https://store.scout.org.hk/images/23021/01_thumb.webp", "url": "https://store.scout.org.hk/products/1898", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 1900, "sku": "23022", "name": "東九龍地域章", "label": "地域章", "categories": ["基本徽章"], "price": 2, "image": "https://store.scout.org.hk/images/23022/01_thumb.webp", "url": "https://store.scout.org.hk/products/1900", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 1910, "sku": "23042", "name": "新界地域章", "label": "地域章", "categories": ["基本徽章"], "price": 2.5, "image": "https://store.scout.org.hk/images/23042/01_thumb.webp", "url": "https://store.scout.org.hk/products/1910", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 1912, "sku": "23043", "name": "新界東地域章", "label": "地域章", "categories": ["基本徽章"], "price": 2.5, "image": "https://store.scout.org.hk/images/23043/01_thumb.webp", "url": "https://store.scout.org.hk/products/1912", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 1914, "sku": "23054", "name": "港島地域章", "label": "地域章", "categories": ["基本徽章"], "price": 2.5, "image": "https://store.scout.org.hk/images/23054/01_thumb.webp", "url": "https://store.scout.org.hk/products/1914", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 1946, "sku": "23100", "name": "荃灣區區章", "label": "區章", "categories": ["基本徽章"], "price": 2.5, "image": "https://store.scout.org.hk/images/23100/01_thumb.webp", "url": "https://store.scout.org.hk/products/1946", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 1948, "sku": "23101", "name": "南葵涌區區章", "label": "區章", "categories": ["基本徽章"], "price": 2, "image": "https://store.scout.org.hk/images/23101/01_thumb.webp", "url": "https://store.scout.org.hk/products/1948", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 1950, "sku": "23102", "name": "北葵涌區區章", "label": "區章", "categories": ["基本徽章"], "price": 6, "image": "https://store.scout.org.hk/images/23102/01_thumb.webp", "url": "https://store.scout.org.hk/products/1950", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 1952, "sku": "23103", "name": "筲箕灣區區章", "label": "區章", "categories": ["基本徽章"], "price": 3, "image": "https://store.scout.org.hk/images/23103/01_thumb.webp", "url": "https://store.scout.org.hk/products/1952", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 1954, "sku": "23104", "name": "離島區區章", "label": "區章", "categories": ["基本徽章"], "price": 6.5, "image": "https://store.scout.org.hk/images/23104/01_thumb.webp", "url": "https://store.scout.org.hk/products/1954", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 1956, "sku": "23105", "name": "維多利亞城區章", "label": "區章", "categories": ["基本徽章"], "price": 3, "image": "https://store.scout.org.hk/images/23105/01_thumb.webp", "url": "https://store.scout.org.hk/products/1956", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 1958, "sku": "23106", "name": "沙田東區區章", "label": "區章", "categories": ["基本徽章"], "price": 3, "image": "https://store.scout.org.hk/images/23106/01_thumb.webp", "url": "https://store.scout.org.hk/products/1958", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 1960, "sku": "23107", "name": "沙田西區區章", "label": "區章", "categories": ["基本徽章"], "price": 3, "image": "https://store.scout.org.hk/images/23107/01_thumb.webp", "url": "https://store.scout.org.hk/products/1960", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 2578, "sku": "82800", "name": "香港童軍手辦盲盒", "label": "香港童軍115周年紀念品", "categories": ["香港童軍115周年"], "price": 75, "originalPrice": 90, "image": "https://store.scout.org.hk/images/82800/01_thumb.webp", "url": "https://store.scout.org.hk/products/2578", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 2580, "sku": "82801", "name": "香港童軍手辦盲盒(1盒6個)", "label": "香港童軍115周年紀念品", "categories": ["香港童軍115周年"], "price": 450, "originalPrice": 540, "image": "https://store.scout.org.hk/images/82801/01_thumb.webp", "url": "https://store.scout.org.hk/products/2580", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 2582, "sku": "82804", "name": "香港童軍拼圖貼", "label": "香港童軍115周年紀念品", "categories": ["香港童軍115周年"], "price": 45, "image": "https://store.scout.org.hk/images/82804/01_thumb.webp", "url": "https://store.scout.org.hk/products/2582", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 2584, "sku": "82806", "name": "香港童軍紀念章", "label": "香港童軍115周年紀念品", "categories": ["香港童軍115周年"], "price": 45, "image": "https://store.scout.org.hk/images/82806/01_thumb.webp", "url": "https://store.scout.org.hk/products/2584", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 2592, "sku": "82820", "name": "香港童軍115周年官方紀念章", "label": "呎寸 : 20 x 25 cm", "categories": ["香港童軍115周年"], "price": 42, "image": "https://store.scout.org.hk/images/82820/01_thumb.webp", "url": "https://store.scout.org.hk/products/2592", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 2594, "sku": "82821", "name": "香港童軍115周年官方紀念章", "label": "呎寸 : 8 x 10 cm", "categories": ["香港童軍115周年"], "price": 22, "image": "https://store.scout.org.hk/images/82821/01_thumb.webp", "url": "https://store.scout.org.hk/products/2594", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 2596, "sku": "82822", "name": "香港童軍115周年官方紀念章", "label": "呎寸 : 5.8 x 7 cm", "categories": ["香港童軍115周年"], "price": 12, "image": "https://store.scout.org.hk/images/82822/01_thumb.webp", "url": "https://store.scout.org.hk/products/2596", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 2598, "sku": "82823", "name": "香港童軍115周年金屬紀念徽章", "label": "呎寸 : 3 x 3 cm", "categories": ["香港童軍115周年"], "price": 22, "image": "https://store.scout.org.hk/images/82823/01_thumb.webp", "url": "https://store.scout.org.hk/products/2598", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 2682, "sku": "91147", "name": "小童軍活動服", "label": "戶外活動服飾", "categories": ["戶外活動服裝"], "price": 75, "image": "https://store.scout.org.hk/images/91147/01_thumb.webp", "url": "https://store.scout.org.hk/products/2682", "added": "2026-12-21", "lastSeen": "2026-12-21" },
-    { "id": 2684, "sku": "91148", "name": "小童軍領袖活動服", "label": "戶外活動服飾", "categories": ["戶外活動服裝"], "price": 85, "image": "https://store.scout.org.hk/images/91148/01_thumb.webp", "url": "https://store.scout.org.hk/products/2684", "added": "2026-12-21", "lastSeen": "2026-12-21" }
+    {
+      "id": 4,
+      "sku": "01006",
+      "name": "棕色制服皮帶",
+      "label": "制服皮帶",
+      "categories": [
+        "制服配件"
+      ],
+      "price": 65,
+      "image": "https://store.scout.org.hk/images/01006/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/4",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 6,
+      "sku": "01008",
+      "name": "棕色頭層皮制服皮帶",
+      "label": "頭層皮皮帶",
+      "categories": [
+        "制服配件"
+      ],
+      "price": 200,
+      "image": "https://store.scout.org.hk/images/01008/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/6",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 10,
+      "sku": "01012",
+      "name": "深綠色棉質長襪",
+      "label": "棉質長襪",
+      "categories": [
+        "制服配件"
+      ],
+      "price": 30,
+      "image": "https://store.scout.org.hk/images/01012/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/10",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 12,
+      "sku": "01013",
+      "name": "深綠色羊毛長襪",
+      "label": "羊毛長襪",
+      "categories": [
+        "制服配件"
+      ],
+      "price": 42,
+      "image": "https://store.scout.org.hk/images/01013/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/12",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 14,
+      "sku": "01014",
+      "name": "黑色棉質短襪",
+      "label": "棉質短襪",
+      "categories": [
+        "制服配件"
+      ],
+      "price": 15,
+      "image": "https://store.scout.org.hk/images/01014/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/14",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 16,
+      "sku": "01015",
+      "name": "黑色成人制服皮鞋",
+      "label": "成人皮鞋",
+      "categories": [
+        "制服配件"
+      ],
+      "price": 385,
+      "image": "https://store.scout.org.hk/images/01015/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/16",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 18,
+      "sku": "01016",
+      "name": "深藍色棉質長襪",
+      "label": "棉質長襪",
+      "categories": [
+        "制服配件"
+      ],
+      "price": 30,
+      "image": "https://store.scout.org.hk/images/01016/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/18",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 24,
+      "sku": "01021",
+      "name": "黑色童裝制服皮鞋",
+      "label": "童裝皮鞋",
+      "categories": [
+        "制服配件"
+      ],
+      "price": 245,
+      "image": "https://store.scout.org.hk/images/01021/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/24",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 30,
+      "sku": "01025",
+      "name": "海童軍帽",
+      "label": "海童軍",
+      "categories": [
+        "制服配件"
+      ],
+      "price": 259,
+      "image": "https://store.scout.org.hk/images/01025/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/30",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 32,
+      "sku": "01026",
+      "name": "海童軍男領袖帽",
+      "label": "海童軍領袖",
+      "categories": [
+        "制服配件"
+      ],
+      "price": 415,
+      "image": "https://store.scout.org.hk/images/01026/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/32",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 34,
+      "sku": "01027",
+      "name": "海童軍女領袖帽",
+      "label": "海童軍領袖",
+      "categories": [
+        "制服配件"
+      ],
+      "price": 289,
+      "image": "https://store.scout.org.hk/images/01027/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/34",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 36,
+      "sku": "01031",
+      "name": "頭層皮巾圈",
+      "label": "可調校大小",
+      "categories": [
+        "制服配件"
+      ],
+      "price": 19,
+      "image": "https://store.scout.org.hk/images/01031/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/36",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 40,
+      "sku": "01033",
+      "name": "海童軍帽帶",
+      "label": "海童軍",
+      "categories": [
+        "制服配件"
+      ],
+      "price": 12,
+      "image": "https://store.scout.org.hk/images/01033/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/40",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 46,
+      "sku": "01037",
+      "name": "會員章",
+      "label": "基本徽章",
+      "categories": [
+        "基本徽章"
+      ],
+      "price": 6,
+      "image": "https://store.scout.org.hk/images/01037/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/46",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 48,
+      "sku": "01038",
+      "name": "香港章",
+      "label": "基本徽章",
+      "categories": [
+        "基本徽章"
+      ],
+      "price": 6,
+      "image": "https://store.scout.org.hk/images/01038/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/48",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 58,
+      "sku": "01046",
+      "name": "戶外活動帽",
+      "label": "戶外活動服飾",
+      "categories": [
+        "戶外活動服裝"
+      ],
+      "price": 39,
+      "image": "https://store.scout.org.hk/images/01046/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/58",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 60,
+      "sku": "01047",
+      "name": "戶外活動尼龍腰帶 - 圓形扣",
+      "label": "戶外活動服飾",
+      "categories": [
+        "戶外活動服裝"
+      ],
+      "price": 55,
+      "image": "https://store.scout.org.hk/images/01047/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/60",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 62,
+      "sku": "01048",
+      "name": "戶外活動尼龍腰帶 - 半圓形扣",
+      "label": "戶外活動服飾",
+      "categories": [
+        "戶外活動服裝"
+      ],
+      "price": 55,
+      "image": "https://store.scout.org.hk/images/01048/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/62",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 64,
+      "sku": "01051",
+      "name": "橄欖綠色半截裙",
+      "label": "半截裙",
+      "categories": [
+        "童軍制服"
+      ],
+      "price": 89,
+      "image": "https://store.scout.org.hk/images/01051/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/64",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 70,
+      "sku": "01062",
+      "name": "幼童軍塑膠巾圈",
+      "label": "巾圈",
+      "categories": [
+        "制服配件"
+      ],
+      "price": 4,
+      "image": "https://store.scout.org.hk/images/01062/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/70",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 72,
+      "sku": "01069",
+      "name": "海童軍白色短袖恤衫",
+      "label": "短袖恤衫",
+      "categories": [
+        "童軍制服"
+      ],
+      "price": 109,
+      "image": "https://store.scout.org.hk/images/01069/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/72",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 74,
+      "sku": "01070",
+      "name": "深藍色短褲",
+      "label": "短褲",
+      "categories": [
+        "童軍制服"
+      ],
+      "price": 129,
+      "image": "https://store.scout.org.hk/images/01070/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/74",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 76,
+      "sku": "01071",
+      "name": "深藍色領呔",
+      "label": "領呔",
+      "categories": [
+        "制服配件"
+      ],
+      "price": 39,
+      "image": "https://store.scout.org.hk/images/01071/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/76",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 78,
+      "sku": "01072",
+      "name": "黑色領呔",
+      "label": "領呔",
+      "categories": [
+        "制服配件"
+      ],
+      "price": 39,
+      "image": "https://store.scout.org.hk/images/01072/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/78",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 82,
+      "sku": "01074",
+      "name": "深藍色弓字褶裙褲",
+      "label": "弓字褶裙褲",
+      "categories": [
+        "童軍制服"
+      ],
+      "price": 129,
+      "image": "https://store.scout.org.hk/images/01074/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/82",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 84,
+      "sku": "01075",
+      "name": "深藍色長褲",
+      "label": "長褲",
+      "categories": [
+        "童軍制服"
+      ],
+      "price": 149,
+      "image": "https://store.scout.org.hk/images/01075/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/84",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 86,
+      "sku": "01076",
+      "name": "空童軍淺藍色短袖恤衫",
+      "label": "短袖恤衫",
+      "categories": [
+        "童軍制服"
+      ],
+      "price": 175,
+      "image": "https://store.scout.org.hk/images/01076/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/86",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 88,
+      "sku": "01077",
+      "name": "戶外活動長袖恤衫",
+      "label": "戶外活動服飾",
+      "categories": [
+        "戶外活動服裝"
+      ],
+      "price": 165,
+      "image": "https://store.scout.org.hk/images/01077/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/88",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 90,
+      "sku": "01078",
+      "name": "戶外活動綠色長褲",
+      "label": "戶外活動服飾",
+      "categories": [
+        "戶外活動服裝"
+      ],
+      "price": 125,
+      "image": "https://store.scout.org.hk/images/01078/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/90",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 94,
+      "sku": "01080",
+      "name": "深藍色半截裙",
+      "label": "半截裙",
+      "categories": [
+        "童軍制服"
+      ],
+      "price": 96,
+      "image": "https://store.scout.org.hk/images/01080/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/94",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 142,
+      "sku": "01137",
+      "name": "童軍外套",
+      "label": "童裝外套",
+      "categories": [
+        "童軍制服"
+      ],
+      "price": 318,
+      "image": "https://store.scout.org.hk/images/01137/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/142",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 144,
+      "sku": "01138",
+      "name": "童軍外套",
+      "label": "成人外套",
+      "categories": [
+        "童軍制服"
+      ],
+      "price": 348,
+      "image": "https://store.scout.org.hk/images/01138/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/144",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 152,
+      "sku": "01151",
+      "name": "杏色短袖恤衫",
+      "label": "男裝恤衫",
+      "categories": [
+        "童軍制服"
+      ],
+      "price": 95,
+      "image": "https://store.scout.org.hk/images/01151/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/152",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 154,
+      "sku": "01152",
+      "name": "杏色短袖恤衫",
+      "label": "女裝恤衫",
+      "categories": [
+        "童軍制服"
+      ],
+      "price": 95,
+      "image": "https://store.scout.org.hk/images/01152/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/154",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 156,
+      "sku": "01153",
+      "name": "杏色長袖恤衫",
+      "label": "男裝恤衫",
+      "categories": [
+        "童軍制服"
+      ],
+      "price": 109,
+      "image": "https://store.scout.org.hk/images/01153/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/156",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 158,
+      "sku": "01154",
+      "name": "杏色長袖恤衫",
+      "label": "女裝恤衫",
+      "categories": [
+        "童軍制服"
+      ],
+      "price": 109,
+      "image": "https://store.scout.org.hk/images/01154/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/158",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 160,
+      "sku": "01155",
+      "name": "橄欖綠色短褲",
+      "label": "短褲",
+      "categories": [
+        "童軍制服"
+      ],
+      "price": 79,
+      "image": "https://store.scout.org.hk/images/01155/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/160",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 162,
+      "sku": "01156",
+      "name": "橄欖綠色弓字褶裙褲",
+      "label": "弓字褶裙褲",
+      "categories": [
+        "童軍制服"
+      ],
+      "price": 79,
+      "image": "https://store.scout.org.hk/images/01156/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/162",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 164,
+      "sku": "01157",
+      "name": "橄欖綠色長褲",
+      "label": "男裝長褲",
+      "categories": [
+        "童軍制服"
+      ],
+      "price": 119,
+      "image": "https://store.scout.org.hk/images/01157/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/164",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 168,
+      "sku": "01171",
+      "name": "男幼童軍布帽",
+      "label": "男幼童軍",
+      "categories": [
+        "童軍制服"
+      ],
+      "price": 50,
+      "image": "https://store.scout.org.hk/images/01171/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/168",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 170,
+      "sku": "01172",
+      "name": "女幼童軍布帽",
+      "label": "女幼童軍",
+      "categories": [
+        "童軍制服"
+      ],
+      "price": 50,
+      "image": "https://store.scout.org.hk/images/01172/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/170",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 172,
+      "sku": "01181",
+      "name": "童軍深綠色軟帽",
+      "label": "欖形軟帽",
+      "categories": [
+        "童軍制服"
+      ],
+      "price": 80,
+      "image": "https://store.scout.org.hk/images/01181/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/172",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 174,
+      "sku": "01182",
+      "name": "深資童軍棗紅色軟帽",
+      "label": "欖形軟帽",
+      "categories": [
+        "童軍制服"
+      ],
+      "price": 85,
+      "image": "https://store.scout.org.hk/images/01182/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/174",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 766,
+      "sku": "04503",
+      "name": "童軍隊色章: 水牛",
+      "label": "識別章",
+      "price": 3.5,
+      "image": "https://store.scout.org.hk/images/04503/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/766",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 768,
+      "sku": "04504",
+      "name": "童軍隊色章: 牡牛",
+      "label": "識別章",
+      "price": 3.5,
+      "image": "https://store.scout.org.hk/images/04504/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/768",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 770,
+      "sku": "04505",
+      "name": "童軍隊色章: 哈巴狗",
+      "label": "識別章",
+      "price": 3.5,
+      "image": "https://store.scout.org.hk/images/04505/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/770",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 772,
+      "sku": "04506",
+      "name": "童軍隊色章: 杜鵑",
+      "label": "識別章",
+      "price": 3.5,
+      "image": "https://store.scout.org.hk/images/04506/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/772",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 774,
+      "sku": "04507",
+      "name": "童軍隊色章: 鷸(麻鷸)",
+      "label": "識別章",
+      "price": 3.5,
+      "image": "https://store.scout.org.hk/images/04507/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/774",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 776,
+      "sku": "04508",
+      "name": "童軍隊色章: 眼鏡蛇",
+      "label": "識別章",
+      "price": 3.5,
+      "image": "https://store.scout.org.hk/images/04508/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/776",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 778,
+      "sku": "04509",
+      "name": "童軍隊色章: 鷹",
+      "label": "識別章",
+      "price": 3.5,
+      "image": "https://store.scout.org.hk/images/04509/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/778",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 780,
+      "sku": "04510",
+      "name": "童軍隊色章: 鷹(獵鷹)",
+      "label": "識別章",
+      "price": 3.5,
+      "image": "https://store.scout.org.hk/images/04510/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/780",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 932,
+      "sku": "07001",
+      "name": "香港帶",
+      "label": "一般旅團用品",
+      "categories": [
+        "基本徽章"
+      ],
+      "price": 6,
+      "image": "https://store.scout.org.hk/images/07001/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/932",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 1024,
+      "sku": "07071",
+      "name": "紅色副團長帽章",
+      "label": "識別章",
+      "price": 33,
+      "image": "https://store.scout.org.hk/images/07071/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/1024",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 1026,
+      "sku": "07072",
+      "name": "綠色團長帽章",
+      "label": "識別章",
+      "price": 33,
+      "image": "https://store.scout.org.hk/images/07072/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/1026",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 1028,
+      "sku": "07073",
+      "name": "淺藍色旅長帽章",
+      "label": "識別章",
+      "price": 33,
+      "image": "https://store.scout.org.hk/images/07073/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/1028",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 1030,
+      "sku": "07074",
+      "name": "灰色總部領袖、地域領袖、區領袖帽章",
+      "label": "識別章",
+      "price": 33,
+      "image": "https://store.scout.org.hk/images/07074/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/1030",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 1032,
+      "sku": "07075",
+      "name": "啡色會務委員帽章",
+      "label": "識別章",
+      "price": 33,
+      "image": "https://store.scout.org.hk/images/07075/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/1032",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 1644,
+      "sku": "14008",
+      "name": "白色棉繩",
+      "label": "長度: 20呎",
+      "price": 19,
+      "image": "https://store.scout.org.hk/images/14008/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/1644",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 1668,
+      "sku": "14049",
+      "name": "紙定向控制點標誌",
+      "label": "呎寸 : 127 x 380 mm",
+      "price": 7,
+      "image": "https://store.scout.org.hk/images/14049/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/1668",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 1836,
+      "sku": "22104",
+      "name": "童軍短袖反領活動服 (童裝)",
+      "label": "戶外活動服飾",
+      "categories": [
+        "戶外活動服裝"
+      ],
+      "price": 99,
+      "image": "https://store.scout.org.hk/images/22104/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/1836",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 1838,
+      "sku": "22105",
+      "name": "童軍短袖反領活動服",
+      "label": "戶外活動服飾",
+      "categories": [
+        "戶外活動服裝"
+      ],
+      "price": 99,
+      "image": "https://store.scout.org.hk/images/22105/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/1838",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 1858,
+      "sku": "22293",
+      "name": "童軍徽防曬帽",
+      "label": "戶外活動服飾",
+      "categories": [
+        "戶外活動服裝"
+      ],
+      "price": 95,
+      "image": "https://store.scout.org.hk/images/22293/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/1858",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 1898,
+      "sku": "23021",
+      "name": "九龍地域章",
+      "label": "地域章",
+      "categories": [
+        "基本徽章"
+      ],
+      "price": 3.5,
+      "image": "https://store.scout.org.hk/images/23021/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/1898",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 1900,
+      "sku": "23022",
+      "name": "東九龍地域章",
+      "label": "地域章",
+      "categories": [
+        "基本徽章"
+      ],
+      "price": 2,
+      "image": "https://store.scout.org.hk/images/23022/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/1900",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 1910,
+      "sku": "23042",
+      "name": "新界地域章",
+      "label": "地域章",
+      "categories": [
+        "基本徽章"
+      ],
+      "price": 2.5,
+      "image": "https://store.scout.org.hk/images/23042/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/1910",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 1912,
+      "sku": "23043",
+      "name": "新界東地域章",
+      "label": "地域章",
+      "categories": [
+        "基本徽章"
+      ],
+      "price": 2.5,
+      "image": "https://store.scout.org.hk/images/23043/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/1912",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 1914,
+      "sku": "23054",
+      "name": "港島地域章",
+      "label": "地域章",
+      "categories": [
+        "基本徽章"
+      ],
+      "price": 2.5,
+      "image": "https://store.scout.org.hk/images/23054/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/1914",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 1946,
+      "sku": "23100",
+      "name": "荃灣區區章",
+      "label": "區章",
+      "categories": [
+        "基本徽章"
+      ],
+      "price": 2.5,
+      "image": "https://store.scout.org.hk/images/23100/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/1946",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 1948,
+      "sku": "23101",
+      "name": "南葵涌區區章",
+      "label": "區章",
+      "categories": [
+        "基本徽章"
+      ],
+      "price": 2,
+      "image": "https://store.scout.org.hk/images/23101/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/1948",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 1950,
+      "sku": "23102",
+      "name": "北葵涌區區章",
+      "label": "區章",
+      "categories": [
+        "基本徽章"
+      ],
+      "price": 6,
+      "image": "https://store.scout.org.hk/images/23102/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/1950",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 1952,
+      "sku": "23103",
+      "name": "筲箕灣區區章",
+      "label": "區章",
+      "categories": [
+        "基本徽章"
+      ],
+      "price": 3,
+      "image": "https://store.scout.org.hk/images/23103/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/1952",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 1954,
+      "sku": "23104",
+      "name": "離島區區章",
+      "label": "區章",
+      "categories": [
+        "基本徽章"
+      ],
+      "price": 6.5,
+      "image": "https://store.scout.org.hk/images/23104/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/1954",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 1956,
+      "sku": "23105",
+      "name": "維多利亞城區章",
+      "label": "區章",
+      "categories": [
+        "基本徽章"
+      ],
+      "price": 3,
+      "image": "https://store.scout.org.hk/images/23105/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/1956",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 1958,
+      "sku": "23106",
+      "name": "沙田東區區章",
+      "label": "區章",
+      "categories": [
+        "基本徽章"
+      ],
+      "price": 3,
+      "image": "https://store.scout.org.hk/images/23106/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/1958",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 1960,
+      "sku": "23107",
+      "name": "沙田西區區章",
+      "label": "區章",
+      "categories": [
+        "基本徽章"
+      ],
+      "price": 3,
+      "image": "https://store.scout.org.hk/images/23107/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/1960",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 1962,
+      "sku": "23109",
+      "name": "柴灣區區章",
+      "label": "區章",
+      "price": 3,
+      "image": "https://store.scout.org.hk/images/23109/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/1962",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 2578,
+      "sku": "82800",
+      "name": "香港童軍手辦盲盒",
+      "label": "香港童軍115周年紀念品",
+      "categories": [
+        "香港童軍115周年"
+      ],
+      "price": 75,
+      "originalPrice": 90,
+      "image": "https://store.scout.org.hk/images/82800/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/2578",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 2580,
+      "sku": "82801",
+      "name": "香港童軍手辦盲盒(1盒6個)",
+      "label": "香港童軍115周年紀念品",
+      "categories": [
+        "香港童軍115周年"
+      ],
+      "price": 450,
+      "originalPrice": 540,
+      "image": "https://store.scout.org.hk/images/82801/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/2580",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 2582,
+      "sku": "82804",
+      "name": "香港童軍拼圖貼",
+      "label": "香港童軍115周年紀念品",
+      "categories": [
+        "香港童軍115周年"
+      ],
+      "price": 45,
+      "image": "https://store.scout.org.hk/images/82804/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/2582",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 2584,
+      "sku": "82806",
+      "name": "香港童軍紀念章",
+      "label": "香港童軍115周年紀念品",
+      "categories": [
+        "香港童軍115周年"
+      ],
+      "price": 45,
+      "image": "https://store.scout.org.hk/images/82806/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/2584",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 2592,
+      "sku": "82820",
+      "name": "香港童軍115周年官方紀念章",
+      "label": "呎寸 : 20 x 25 cm",
+      "categories": [
+        "香港童軍115周年"
+      ],
+      "price": 42,
+      "image": "https://store.scout.org.hk/images/82820/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/2592",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 2594,
+      "sku": "82821",
+      "name": "香港童軍115周年官方紀念章",
+      "label": "呎寸 : 8 x 10 cm",
+      "categories": [
+        "香港童軍115周年"
+      ],
+      "price": 22,
+      "image": "https://store.scout.org.hk/images/82821/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/2594",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 2596,
+      "sku": "82822",
+      "name": "香港童軍115周年官方紀念章",
+      "label": "呎寸 : 5.8 x 7 cm",
+      "categories": [
+        "香港童軍115周年"
+      ],
+      "price": 12,
+      "image": "https://store.scout.org.hk/images/82822/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/2596",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 2598,
+      "sku": "82823",
+      "name": "香港童軍115周年金屬紀念徽章",
+      "label": "呎寸 : 3 x 3 cm",
+      "categories": [
+        "香港童軍115周年"
+      ],
+      "price": 22,
+      "image": "https://store.scout.org.hk/images/82823/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/2598",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 2682,
+      "sku": "91147",
+      "name": "小童軍活動服",
+      "label": "戶外活動服飾",
+      "categories": [
+        "戶外活動服裝"
+      ],
+      "price": 75,
+      "image": "https://store.scout.org.hk/images/91147/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/2682",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    },
+    {
+      "id": 2684,
+      "sku": "91148",
+      "name": "小童軍領袖活動服",
+      "label": "戶外活動服飾",
+      "categories": [
+        "戶外活動服裝"
+      ],
+      "price": 85,
+      "image": "https://store.scout.org.hk/images/91148/01_thumb.webp",
+      "url": "https://store.scout.org.hk/products/2684",
+      "added": "2026-12-21",
+      "lastSeen": "2026-12-21"
+    }
   ]
 }
