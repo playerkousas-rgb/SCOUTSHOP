@@ -109,24 +109,14 @@ export default function TrackerApp({
         <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
           童軍價錢追蹤
         </h1>
-        <div className="flex items-center gap-3">
-          <a
-            href="https://github.com/playerkousas-rgb/SCOUTSHOP/actions/workflows/daily-scrape.yml"
-            target="_blank"
-            rel="noreferrer"
-            className="rounded border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:border-slate-500 hover:text-slate-900"
-          >
-            立即更新
-          </a>
-          <a
-            href="https://store.scout.org.hk/"
-            target="_blank"
-            rel="noreferrer"
-            className="text-sm text-slate-500 underline-offset-2 hover:text-slate-800 hover:underline"
-          >
-            store.scout.org.hk
-          </a>
-        </div>
+        <a
+          href="https://store.scout.org.hk/"
+          target="_blank"
+          rel="noreferrer"
+          className="text-sm text-slate-500 underline-offset-2 hover:text-slate-800 hover:underline"
+        >
+          store.scout.org.hk
+        </a>
       </header>
 
       <p className="mb-4 text-sm text-slate-600">
@@ -162,9 +152,9 @@ export default function TrackerApp({
       )}
 
       <footer className="mt-10 border-t border-slate-200 pt-3 text-xs text-slate-400">
-        <p>© SCOUT SYSTEM · COPYRIGHT SCOUT SYSTEM · 童軍價錢追蹤 v1.4</p>
+        <p>© SCOUT SYSTEM · COPYRIGHT SCOUT SYSTEM · 童軍價錢追蹤 v1.5</p>
         <p className="mt-1">
-          下載:
+          下載基準線資料(只讀,用嚟自己對比):
           <button
             onClick={downloadChangesCsv}
             className="ml-1 underline underline-offset-2 hover:text-slate-600"
@@ -190,7 +180,7 @@ export default function TrackerApp({
           >
             store.scout.org.hk
           </a>
-          · 每日抓取一次 · 價錢以商店網站為準
+          · 由站長本機定期更新 · 價錢以商店網站為準
         </p>
       </footer>
 
