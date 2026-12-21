@@ -1,0 +1,32 @@
+{
+  "days": [
+    {
+      "date": "2026-12-19",
+      "scrapedAt": "2026-12-19T01:02:11Z",
+      "totalScraped": 30,
+      "apiTotal": null,
+      "changes": []
+    },
+    {
+      "date": "2026-12-20",
+      "scrapedAt": "2026-12-20T01:02:48Z",
+      "totalScraped": 30,
+      "apiTotal": null,
+      "changes": [
+        { "id": 1836, "sku": "22104", "name": "童軍短袖反領活動服 (童裝)", "type": "up", "old": 99, "price": 108, "pct": 9.09 },
+        { "id": 2578, "sku": "82800", "name": "香港童軍手辦盲盒", "type": "down", "old": 75, "price": 68, "pct": -9.33, "originalPrice": 90 }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "scrapedAt": "2026-12-21T01:03:42Z",
+      "totalScraped": 32,
+      "apiTotal": null,
+      "changes": [
+        { "id": 1836, "sku": "22104", "name": "童軍短袖反領活動服 (童裝)", "type": "up", "old": 108, "price": 115, "pct": 6.48 },
+        { "id": 2598, "sku": "82823", "name": "香港童軍115周年金屬紀念徽章", "type": "new", "price": 22 },
+        { "id": 2596, "sku": "82822", "name": "香港童軍115周年官方紀念章", "type": "new", "price": 12 }
+      ]
+    }
+  ]
+}

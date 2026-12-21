@@ -1,0 +1,74 @@
+name: daily-scrape
+
+on:
+  schedule:
+    # 01:00 UTC = 香港時間 09:00(每日朝早 9 點)
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+    inputs:
+      baseline:
+        description: "強制做基準(唔產生改價事件,重設改價記錄由今日開始)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-scrape
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: scraper/package-lock.json
+
+      - name: 安裝 scraper 依賴
+        run: npm ci
+        working-directory: scraper
+
+      - name: 快取 Playwright 瀏覽器
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ hashFiles('scraper/package-lock.json') }}
+
+      - name: 安裝 Chromium
+        run: npx playwright install --with-deps chromium
+        working-directory: scraper
+
+      - name: 抓取價錢
+        run: node scrape.mjs
+        working-directory: scraper
+        env:
+          SCRAPE_BASELINE: ${{ github.event_name == 'workflow_dispatch' && inputs.baseline == true && '1' || '0' }}
+
+      - name: 提交資料(觸發 Vercel 重新部署)
+        run: |
+          HK_DATE=$(TZ=Asia/Hong_Kong date +%F)
+          git config user.name "scout-price-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data
+          if git diff --cached --quiet; then
+            echo "資料無變化,唔使 commit"
+          else
+            git commit -m "data: $HK_DATE 每日抓取"
+            git push
+          fi
+
+      - name: 上傳 debug artifacts(出事時拎嚟診斷)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scrape-debug
+          path: scraper/debug
+          retention-days: 14
+          if-no-files-found: ignore

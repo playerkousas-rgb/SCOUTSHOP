@@ -1,0 +1,18 @@
+# dependencies
+node_modules/
+scraper/node_modules/
+
+# next.js
+.next/
+out/
+next-env.d.ts
+
+# vercel
+.vercel
+
+# misc
+.DS_Store
+*.tsbuildinfo
+
+# scraper debug artifacts(只上傳 GitHub Actions artifact,唔入 repo)
+scraper/debug/
