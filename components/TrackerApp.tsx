@@ -31,6 +31,7 @@ export default function TrackerApp({
 }) {
   const [tab, setTab] = useState<Tab>("timeline");
   const [openProductId, setOpenProductId] = useState<number | null>(null);
+  const [showSnapshot, setShowSnapshot] = useState(false);
 
   const days = useMemo(() => history.days ?? [], [history]);
   const products = useMemo(() => catalog.products ?? [], [catalog]);
@@ -76,6 +77,50 @@ export default function TrackerApp({
 
   const openProduct = openProductId != null ? productsById.get(openProductId) ?? null : null;
 
+  // 今日(最新一日記錄)嘅變化摘要
+  const latestDay = useMemo(
+    () => [...days].sort((a, b) => (a.date < b.date ? 1 : -1))[0] ?? null,
+    [days],
+  );
+  const todayChanges = latestDay?.changes ?? [];
+  const todayUp = todayChanges.filter((c) => c.type === "up").length;
+  const todayDown = todayChanges.filter((c) => c.type === "down").length;
+  const todayNew = todayChanges.filter((c) => c.type === "new").length;
+  const discountedCount = useMemo(
+    () =>
+      products.filter(
+        (p) => p.originalPrice != null && p.price != null && p.price < p.originalPrice,
+      ).length,
+    [products],
+  );
+
+  function downloadPricesCsv() {
+    const rows = [["貨號", "物品名稱", "分類", "規格", "現價", "原價", "狀態"]];
+    for (const p of products) {
+      const discounted =
+        p.originalPrice != null && p.price != null && p.price < p.originalPrice;
+      rows.push([
+        p.sku ?? "",
+        p.name ?? "",
+        (p.categories ?? []).join(" / "),
+        p.label ?? "",
+        p.price != null ? String(p.price) : "",
+        p.originalPrice != null ? String(p.originalPrice) : "",
+        discounted ? "減價中" : p.lastSeen && catalog.updatedAt && p.lastSeen < catalog.updatedAt.slice(0, 10) ? "今日冇見到" : "",
+      ]);
+    }
+    const csv =
+      "\uFEFF" +
+      rows.map((r) => r.map((v) => `"${String(v).replaceAll('"', '""')}"`).join(",")).join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `今日價格表_${new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Hong_Kong" })}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
   function downloadChangesCsv() {
     const rows = [["日期", "貨號", "物品名稱", "類型", "舊價", "新價", "變幅%"]];
     for (const d of [...days].sort((a, b) => (a.date < b.date ? -1 : 1))) {
@@ -109,15 +154,55 @@ export default function TrackerApp({
         <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
           童軍價錢追蹤
         </h1>
-        <a
-          href="https://store.scout.org.hk/"
-          target="_blank"
-          rel="noreferrer"
-          className="text-sm text-slate-500 underline-offset-2 hover:text-slate-800 hover:underline"
-        >
-          store.scout.org.hk
-        </a>
+        <div className="flex items-center gap-3">
+          <button
+            onClick={() => setShowSnapshot(!showSnapshot)}
+            className="rounded border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:border-slate-500 hover:text-slate-900"
+          >
+            今日價格
+          </button>
+          <a
+            href="https://store.scout.org.hk/"
+            target="_blank"
+            rel="noreferrer"
+            className="text-sm text-slate-500 underline-offset-2 hover:text-slate-800 hover:underline"
+          >
+            store.scout.org.hk
+          </a>
+        </div>
       </header>
+
+      {showSnapshot && (
+        <section className="mb-5 rounded-lg border border-slate-200 px-4 py-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h2 className="text-base font-bold text-slate-900">今日快照</h2>
+            <button
+              onClick={downloadPricesCsv}
+              className="text-sm font-medium text-slate-700 underline underline-offset-2 hover:text-slate-900"
+            >
+              下載今日全站價格表 CSV
+            </button>
+          </div>
+          <p className="mt-1 text-sm text-slate-600">
+            共 {products.length} 件貨
+            {catalog.updatedAt && (
+              <span className="text-slate-400">
+                {" "}· 基準線更新 {fmtDateHk(catalog.updatedAt)}
+              </span>
+            )}
+            {todayChanges.length > 0 ? (
+              <span>
+                {" "}· 今日 <b className="text-rose-700">{todayChanges.length} 項變化</b>(加價 {todayUp} · 減價 {todayDown} · 新貨 {todayNew})
+              </span>
+            ) : (
+              <span className="text-slate-400"> · 今日冇改價記錄</span>
+            )}
+            {discountedCount > 0 && (
+              <span> · 減價中 {discountedCount} 件</span>
+            )}
+          </p>
+        </section>
+      )}
 
       <p className="mb-4 text-sm text-slate-600">
         貨品 {products.length} · 追蹤 {days.length} 日 · 加價 {stats.up} · 減價 {stats.down} · 新貨 {stats.newItems}
@@ -152,7 +237,7 @@ export default function TrackerApp({
       )}
 
       <footer className="mt-10 border-t border-slate-200 pt-3 text-xs text-slate-400">
-        <p>© SCOUT SYSTEM · COPYRIGHT SCOUT SYSTEM · 童軍價錢追蹤 v1.5</p>
+        <p>© SCOUT SYSTEM · COPYRIGHT SCOUT SYSTEM · 童軍價錢追蹤 v1.6</p>
         <p className="mt-1">
           下載基準線資料(只讀,用嚟自己對比):
           <button

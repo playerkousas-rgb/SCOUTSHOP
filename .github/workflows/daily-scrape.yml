@@ -1,9 +1,10 @@
 name: daily-scrape
 
+# ⚠️ 2026-12-21:Cloudflare 挑戰 GitHub runner IP(首個請求即擋),排程已停用。
+# 日常抓取行本機制:scraper/更新-每日.bat + schtasks(見 README)。
+# 呢個工作流留做後備參考 — 手動觸發都會因 CF 失敗,失敗 = 零寫入,唔會爛資料。
+
 on:
-  schedule:
-    # 01:00 UTC = 香港時間 09:00
-    - cron: "0 1 * * *"
   workflow_dispatch:
     inputs:
       baseline:
@@ -11,7 +12,7 @@ on:
         type: boolean
         default: false
       full:
-        description: "全量 ID 掃描(補齊收合貨,首次/每週一次)"
+        description: "全量 ID 掃描"
         type: boolean
         default: false
 
@@ -33,22 +34,22 @@ jobs:
         with:
           node-version: 22
 
-      - name: 抓取價錢(純 HTTP,零依賴)
-        run: node scrape.mjs
+      - name: 抓取價錢(純 HTTP)
+        run: node scrape-cdp.mjs || node scrape.mjs
         working-directory: scraper
         env:
           SCRAPE_BASELINE: ${{ github.event_name == 'workflow_dispatch' && inputs.baseline == true && '1' || '0' }}
           SCRAPE_FULL: ${{ github.event_name == 'workflow_dispatch' && inputs.full == true && '1' || '0' }}
 
-      - name: 提交資料(觸發 Vercel 重新部署)
+      - name: 提交資料
         run: |
           HK_DATE=$(TZ=Asia/Hong_Kong date +%F)
           git config user.name "scout-price-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/data
           if git diff --cached --quiet; then
-            echo "資料無變化,唔使 commit"
+            echo "資料無變化"
           else
-            git commit -m "data: $HK_DATE 每日抓取"
+            git commit -m "data: $HK_DATE 抓取(CI fallback)"
             git push
           fi

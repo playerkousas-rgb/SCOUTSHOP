@@ -1,4 +1,4 @@
-// 童軍價錢追蹤 v1.5 · © SCOUT SYSTEM
+// 童軍價錢追蹤 v1.6 · © SCOUT SYSTEM
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
