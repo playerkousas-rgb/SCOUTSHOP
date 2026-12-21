@@ -1,0 +1,15 @@
+{
+  "name": "scoutshop-scraper",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "每日抓取 store.scout.org.hk 價錢(喺 GitHub Actions 行,唔屬於 Vercel APP)",
+  "scripts": {
+    "scrape": "node scrape.mjs",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "jsdom": "^26.0.0",
+    "playwright": "^1.54.0"
+  }
+}
