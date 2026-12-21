@@ -6,8 +6,9 @@ import { fmtDateHk } from "@/lib/types";
 import Timeline from "./Timeline";
 import Catalog from "./Catalog";
 import ProductDetail from "./ProductDetail";
+import SinceOrigin from "./SinceOrigin";
 
-type Tab = "timeline" | "catalog";
+type Tab = "timeline" | "catalog" | "period";
 
 /** 貨品改價事件(有日期,俾 ProductDetail 用) */
 export interface ProductEvent {
@@ -110,16 +111,21 @@ export default function TrackerApp({
         <TabButton active={tab === "catalog"} onClick={() => setTab("catalog")}>
           全部貨品
         </TabButton>
+        <TabButton active={tab === "period"} onClick={() => setTab("period")}>
+          原點至今
+        </TabButton>
       </div>
 
       {tab === "timeline" ? (
         <Timeline days={days} onOpenProduct={setOpenProductId} />
-      ) : (
+      ) : tab === "catalog" ? (
         <Catalog products={products} onOpenProduct={setOpenProductId} />
+      ) : (
+        <SinceOrigin days={days} products={products} onOpenProduct={setOpenProductId} />
       )}
 
       <footer className="mt-10 border-t border-slate-200 pt-3 text-xs text-slate-400">
-        <p>© SCOUT SYSTEM · COPYRIGHT SCOUT SYSTEM · 童軍價錢追蹤 v1.1</p>
+        <p>© SCOUT SYSTEM · COPYRIGHT SCOUT SYSTEM · 童軍價錢追蹤 v1.2</p>
         <p className="mt-1">
           資料來源:
           <a

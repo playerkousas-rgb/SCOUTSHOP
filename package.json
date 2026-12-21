@@ -1,6 +1,6 @@
 {
   "name": "scoutshop-price-tracker",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "description": "香港童軍物品供應社價錢追蹤 — 逐件貨、逐日記錄價錢變化",
   "scripts": {
