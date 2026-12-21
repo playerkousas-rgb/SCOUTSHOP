@@ -1,6 +1,6 @@
 # ARCHITECTURE.md — 童軍價錢追蹤(D1 設計地圖)
 
-> 版本 v1.5 · © SCOUT SYSTEM · 架構有變先更新呢份。
+> 版本 v1.6 · © SCOUT SYSTEM · 架構有變先更新呢份。
 
 ## 一句定位
 
@@ -13,10 +13,11 @@
 
 ```
 store.scout.org.hk(資料來源)
-      │  scraper/(純 HTTP fetch,零依賴;站長本機行 — 雙撳 .bat 或 schtasks 09:00)
+      │  scraper/(CDP 借用站長真 Chrome;雙撳 .bat 或 schtasks 09:00 自動)
       │    1. 分類掃描(12 類第 1 頁;件數基準:用戶 2026-12-21 核實 = 144 件)
       │    2. 已知貨品逐一查詳情頁(收合貨都查到最新價)
-      │    3. SCRAPE_FULL=1 時:even ID 2–2700 詳情頁掃描,補齊「載入更多」收合嘅貨
+      │    3. 更新-全量.bat:even ID 2–2700 詳情頁掃描,補齊「載入更多」收合嘅貨
+      │    挑戰頁出現 → 自動等 90 秒俾站長撳(×3);仍擋 → exit 1 零寫入
       ▼
 public/data/catalog.json(累積目錄:每件貨最新價/貨號/第一次見到/最近出現)
 public/data/history.json(每日記錄:每個日期嘅改價/新貨事件)
@@ -24,11 +25,12 @@ public/data/history.json(每日記錄:每個日期嘅改價/新貨事件)
       ▼
 next build(靜態匯出 out/)→ Vercel
       ▼
-瀏覽器:page.tsx build 時讀 JSON → SSR HTML;互動(client)只做篩選/搜尋/詳情/CSV 下載
+瀏覽器:page.tsx build 時讀 JSON → SSR HTML;互動(client)做篩選/搜尋/詳情/今日快照/CSV 下載
 ```
 
-**權限模型**:公眾 = 唯讀(睇 + 下載基準線資料自己對比);站長部機 = 唯一寫入者。
-GitHub Actions 已判死(CF 挑戰 runner IP);工作流留做後備參考,失敗零寫入。
+**權限模型**:公眾 = 唯讀(睇 + 今日價格 + 下載基準線資料對比);站長部機 = 唯一寫入者。
+GitHub Actions 已判死(headless 瀏覽器 + 純 Node fetch 都被 CF 挑戰;runner IP 首請求即擋)。
+CDP 模式借用真 Chrome = 真瀏覽器指紋,CF 當真人;clearance cookie 留喺 C:\cfchrome profile。
 
 ## 入口
 
@@ -52,18 +54,19 @@ GitHub Actions 已判死(CF 挑戰 runner IP);工作流留做後備參考,失敗
 | `components/SinceOrigin.tsx` | 原點至今:日期軸+日期選擇器揀日;全歷史事件重放 `priceAt(date)` 計任何一日嘅價,淨變化表 |
 | `components/ProductDetail.tsx` | 單件貨改價記錄 modal(Esc/點背景關閉) |
 | `lib/types.ts` | JSON 資料形狀 + 顯示格式化 |
-| `scraper/scrape.mjs` | 抓取編排(純 fetch):分類掃描→已知貨詳情檢查→(FULL)ID 掃描;CF/失敗率守門;核數對照 144 |
+| `scraper/scrape-cdp.mjs` | 抓取編排(CDP 借真 Chrome):分類掃描→已知貨詳情檢查→(FULL)ID 掃描;挑戰頁等 90 秒;核數對照 144 |
 | `scraper/extract-http.mjs` | 純字串抽取:詳情頁(名/貨號/規格/價)、列表卡(合併圖連結+名連結)、CF/無效頁偵測 |
 | `scraper/diff.mjs` | 純比對/合併/保護邏輯(單測覆蓋) |
+| `scraper/更新-每日.bat` / `更新-全量.bat` | 站長雙撳入口:自動開 Chrome(專用 profile + debug port)→ 抓 → 自動 commit+push |
 
 ## 資料源與跨系統依賴
 
 - **store.scout.org.hk**:唯一資料來源;抓取頻率每日一次,單線程逐頁,唔會狂打。
-- **站長本機(Windows)**:唯一寫入者。`scraper/更新-每日.bat`(分類+已知貨,2–4 分鐘)、
-  `scraper/更新-全量.bat`(+ even ID 2–2700 掃描,10–25 分鐘);schtasks 每日 09:00 自動。
-- **Cloudflare 事實(2026-12-21)**:headless 瀏覽器(Playwright)必定被挑戰;數據中心 IP(Azure runner)首個請求即擋;
-  香港住宅 IP 純文字抓取暢通。所以 scraper 唔用任何瀏覽器、唔靠 Actions,行本機制。
-- **Vercel**:純靜態托管,零 runtime 依賴;收到資料 push 自動重部署。公眾冇更新觸發掣(唯讀)。
+- **站長本機(Windows)**:唯一寫入者。`更新-每日.bat`(分類+已知貨,3–6 分鐘)、
+  `更新-全量.bat`(+ even ID 2–2700 掃描,10–25 分鐘);schtasks 每日 09:00 自動;bat 自動帶起 Chrome。
+- **Cloudflare 事實(2026-12-21)**:headless 瀏覽器被挑戰;GitHub runner IP 首請求即擋;
+  站長本機純 Node fetch 亦被挑戰(TLS 指紋)。唯一通過 = 真瀏覽器 → CDP 模式。
+- **Vercel**:純靜態托管,零 runtime 依賴;收到資料 push 自動重部署。公眾唯讀。
 
 ## 護歷史規則(scraper/diff.mjs)
 
@@ -72,5 +75,5 @@ GitHub Actions 已判死(CF 挑戰 runner IP);工作流留做後備參考,失敗
 
 ## 版本/版權
 
-- 版本:package.json `1.5.0` ↔ 頁尾 `v1.5`(改版兩處一齊改)。
+- 版本:package.json `1.6.0` ↔ 頁尾 `v1.6`(改版兩處一齊改)。
 - 版權:meta `copyright` + 可見頁尾 `© SCOUT SYSTEM · COPYRIGHT SCOUT SYSTEM` + 本檔註記(W1)。
