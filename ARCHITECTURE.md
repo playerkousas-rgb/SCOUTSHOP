@@ -1,6 +1,6 @@
 # ARCHITECTURE.md — 童軍價錢追蹤(D1 設計地圖)
 
-> 版本 v1.4 · © SCOUT SYSTEM · 架構有變先更新呢份。
+> 版本 v1.5 · © SCOUT SYSTEM · 架構有變先更新呢份。
 
 ## 一句定位
 
@@ -13,19 +13,22 @@
 
 ```
 store.scout.org.hk(資料來源)
-      │  scraper/(純 HTTP fetch,零依賴,只喺 GitHub Actions 行;本機可補跑)
+      │  scraper/(純 HTTP fetch,零依賴;站長本機行 — 雙撳 .bat 或 schtasks 09:00)
       │    1. 分類掃描(12 類第 1 頁;件數基準:用戶 2026-12-21 核實 = 144 件)
       │    2. 已知貨品逐一查詳情頁(收合貨都查到最新價)
       │    3. SCRAPE_FULL=1 時:even ID 2–2700 詳情頁掃描,補齊「載入更多」收合嘅貨
       ▼
 public/data/catalog.json(累積目錄:每件貨最新價/貨號/第一次見到/最近出現)
 public/data/history.json(每日記錄:每個日期嘅改價/新貨事件)
-      │  git commit(自動)
+      │  git commit + push(站長部機;公眾冇寫入權)
       ▼
 next build(靜態匯出 out/)→ Vercel
       ▼
 瀏覽器:page.tsx build 時讀 JSON → SSR HTML;互動(client)只做篩選/搜尋/詳情/CSV 下載
 ```
+
+**權限模型**:公眾 = 唯讀(睇 + 下載基準線資料自己對比);站長部機 = 唯一寫入者。
+GitHub Actions 已判死(CF 挑戰 runner IP);工作流留做後備參考,失敗零寫入。
 
 ## 入口
 
@@ -56,11 +59,11 @@ next build(靜態匯出 out/)→ Vercel
 ## 資料源與跨系統依賴
 
 - **store.scout.org.hk**:唯一資料來源;抓取頻率每日一次,單線程逐頁,唔會狂打。
-- **GitHub Actions**(`.github/workflows/daily-scrape.yml`):排程 `0 1 * * *`(香港 09:00);
-  需要 repo 准「Read and write permissions」先可以 commit 資料。workflow_dispatch 有 `baseline`/`full` 兩個掣。
-- **Cloudflare 事實(2026-12-21)**:headless 瀏覽器(Playwright)必定被挑戰;純文字抓取暢通。
-  所以 scraper 唔用任何瀏覽器;如 runner IP 被擋,後備 = 本機 `node scrape.mjs` + git push。
-- **Vercel**:純靜態托管,零 runtime 依賴。「立即更新」掣 = 開 Actions 頁手動 Run(公眾可用,零 token)。
+- **站長本機(Windows)**:唯一寫入者。`scraper/更新-每日.bat`(分類+已知貨,2–4 分鐘)、
+  `scraper/更新-全量.bat`(+ even ID 2–2700 掃描,10–25 分鐘);schtasks 每日 09:00 自動。
+- **Cloudflare 事實(2026-12-21)**:headless 瀏覽器(Playwright)必定被挑戰;數據中心 IP(Azure runner)首個請求即擋;
+  香港住宅 IP 純文字抓取暢通。所以 scraper 唔用任何瀏覽器、唔靠 Actions,行本機制。
+- **Vercel**:純靜態托管,零 runtime 依賴;收到資料 push 自動重部署。公眾冇更新觸發掣(唯讀)。
 
 ## 護歷史規則(scraper/diff.mjs)
 
@@ -69,5 +72,5 @@ next build(靜態匯出 out/)→ Vercel
 
 ## 版本/版權
 
-- 版本:package.json `1.4.0` ↔ 頁尾 `v1.4`(改版兩處一齊改)。
+- 版本:package.json `1.5.0` ↔ 頁尾 `v1.5`(改版兩處一齊改)。
 - 版權:meta `copyright` + 可見頁尾 `© SCOUT SYSTEM · COPYRIGHT SCOUT SYSTEM` + 本檔註記(W1)。
