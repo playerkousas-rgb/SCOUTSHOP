@@ -1,6 +1,6 @@
 # ARCHITECTURE.md — 童軍價錢追蹤(D1 設計地圖)
 
-> 版本 v1.2 · © SCOUT SYSTEM · 架構有變先更新呢份。
+> 版本 v1.3 · © SCOUT SYSTEM · 架構有變先更新呢份。
 
 ## 一句定位
 
@@ -32,7 +32,7 @@ next build(靜態匯出 out/)→ Vercel
 |---|---|
 | 每日變化 | 時間線:一日一卡,記「冇變化」或「N 項變化」(加價/減價/新貨),可篩選 |
 | 全部貨品 | 目錄表:搜尋、排序;撳行開詳情 |
-| 原點至今 | 以第一次抓取日做原點,月份揀選(至12月/至1月/…);期間內每件貨 原點價→現價/總變幅%/改價次數,按變幅排;可埋冇變化貨品 |
+| 原點至今 | 日期軸揀任何一日(或日期選擇器),即時計 原點→嗰日 累計:統計 + 每件貨 原點價→嗰日價/總變幅%/改價次數;可埋冇變化貨品 |
 | 貨品詳情 | modal:該貨現價、追蹤開始日、每一次改價(日期/舊價→新價/變幅%) |
 
 ## 元件責任
@@ -43,7 +43,7 @@ next build(靜態匯出 out/)→ Vercel
 | `components/TrackerApp.tsx` | 分頁狀態;由 history 組裝每件貨嘅事件表;統計一行;詳情 modal 開關;頁尾版權 |
 | `components/Timeline.tsx` | 每日變化時間線(篩選、冇變化日子開關、展開) |
 | `components/Catalog.tsx` | 貨品表(搜尋/排序/減價中/今日冇見到 badge) |
-| `components/SinceOrigin.tsx` | 原點至今累計:月份揀選、期間事件聚合、每件貨淨變化(原點價=原點後第一個事件嘅 old;新貨冇原點價) |
+| `components/SinceOrigin.tsx` | 原點至今:日期軸+日期選擇器揀日;全歷史事件重放 `priceAt(date)` 計任何一日嘅價,淨變化表 |
 | `components/ProductDetail.tsx` | 單件貨改價記錄 modal(Esc/點背景關閉) |
 | `lib/types.ts` | JSON 資料形狀 + 顯示格式化 |
 | `scraper/scrape.mjs` | 抓取編排:自動發現網站 JSON API 重播,失敗 fallback 逐頁 DOM |
@@ -64,5 +64,5 @@ next build(靜態匯出 out/)→ Vercel
 
 ## 版本/版權
 
-- 版本:package.json `1.2.0` ↔ 頁尾 `v1.2`(改版兩處一齊改)。
+- 版本:package.json `1.3.0` ↔ 頁尾 `v1.3`(改版兩處一齊改)。
 - 版權:meta `copyright` + 可見頁尾 `© SCOUT SYSTEM · COPYRIGHT SCOUT SYSTEM` + 本檔註記(W1)。

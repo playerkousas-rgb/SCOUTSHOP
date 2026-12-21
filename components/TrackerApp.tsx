@@ -125,7 +125,7 @@ export default function TrackerApp({
       )}
 
       <footer className="mt-10 border-t border-slate-200 pt-3 text-xs text-slate-400">
-        <p>© SCOUT SYSTEM · COPYRIGHT SCOUT SYSTEM · 童軍價錢追蹤 v1.2</p>
+        <p>© SCOUT SYSTEM · COPYRIGHT SCOUT SYSTEM · 童軍價錢追蹤 v1.3</p>
         <p className="mt-1">
           資料來源:
           <a
