@@ -1,159 +1,73 @@
-# 童軍價錢追蹤(Scout Shop Price Tracker)
+# 童軍價錢追蹤 v1.1 · © SCOUT SYSTEM
 
-監察**香港童軍物品供應社**每一件物品嘅價錢變化 — 逐件貨、逐日記錄,邊件加價一目了然。
+監察香港童軍物品供應社每一件貨嘅價錢變化:逐件貨、逐日記錄,邊件加價一目了然。
+資料來源:https://store.scout.org.hk/
 
-網站:https://store.scout.org.hk/
+## 用
 
-## 架構
+打開網頁就有兩個分頁:
 
-```
-GitHub Actions(每日 09:00 香港時間)
-        │  Playwright 開 store.scout.org.hk
-        │  捉晒所有貨品 id/貨號/名稱/價錢
-        ▼
-比對 public/data/catalog.json(累積目錄)
-        │  產生改價事件(加價/減價/新貨)
-        ▼
-寫入 public/data/catalog.json + history.json → git commit
-        │
-        ▼
-Vercel 自動重新部署 Next.js 靜態 APP
-        │
-        ▼
-使用者打開網頁睇「每日變化」時間線 / 「全部貨品」目錄
-```
+- **每日變化** — 一日一卡:「冇變化」都記低;有變化就列 加價(紅)/減價(綠)/新貨,舊價→新價同變幅%。可篩選。
+- **全部貨品** — 全部追蹤緊嘅貨,搜尋/排序。**撳任何一行**就見到嗰件貨邊日改過價、每次具體變化(日期、舊價→新價、變幅%)。
 
-- **唔需要 server、唔需要 database** — 資料係兩份 JSON,存喺 repo 入面,Git 自動有晒歷史。
-- **APP 係純靜態**(`next build` → `out/`),Vercel 免費 plan 直接 deploy。
-- 抓取器優先自動發現網站嘅 JSON API 直接重播(快);發現唔到就 fallback 用瀏覽器逐頁行。
-- 每次運行都會上傳 `scraper/debug` artifacts(截圖、HTML、捉到嘅 API 樣本),出問題就有得診斷。
+手機直向(390px)已對齊:表格收埋次要欄、詳情變底層 sheet。
 
-## 保護歷史記錄嘅規則
-
-- 以網站產品 id(`/products/<id>`)做唯一識別,貨號另外記錄。
-- 抄到 **0 件** → 即刻停,唔寫入任何嘢(exit 1)。
-- 抄到嘅件數少過上次**一半** → 即刻停,唔寫入(exit 2)— 防止網站改版整爛記錄。
-- 舊貨今次目錄冇出現 → 記錄保留(`lastSeen` 唔會更新),唔會刪。
-- 同一日重複運行 → 覆寫嗰日記錄,唔會加多一份。
-- 第一次運行(冇 `catalog.json`)→ 做基準,唔會將全部貨寫入改價記錄。
-
-## 目錄結構
+## 架構(無 server、無 database)
 
 ```
-├── START                        原本嘅構想文件(Excel 本地版;已由呢個 APP 版取代)
-├── README.md                    本文件
-├── package.json                 Next.js APP(Vercel deploy 呢個)
-├── app/                        頁面(layout + 主頁)
-├── components/                 TrackerApp(分頁)、Timeline(每日變化)、Catalog(全部貨品)
-├── lib/types.ts                資料類型
-├── public/data/                ★ 資料(Action 每日 commit 入嚟)
-│   ├── catalog.json            累積目錄:每件貨最新價、第一次見到日期、最近出現日期
-│   ├── history.json            每日記錄:每個日期嘅改價/新貨事件(冇變化嘅日子都會記)
-│   ├── catalog.example.json    示範資料(未有真資料時 APP 用嚟顯示)
-│   └── history.example.json
-├── scraper/                    抓取器(喺 GitHub Actions 行,同 Vercel 無關)
-│   ├── scrape.mjs              主程式(Playwright 編排)
-│   ├── extract.mjs             純 DOM 抽取(jsdom,可測試)
-│   ├── diff.mjs                純比對/合併邏輯(可測試)
-│   └── test/                   node --test 測試
-└── .github/workflows/daily-scrape.yml
+GitHub Actions(每日香港 09:00)→ Playwright 抓 store.scout.org.hk
+→ 比對累積目錄 → 寫 public/data/catalog.json + history.json → git commit
+→ Vercel 自動重新 build 靜態網頁
 ```
 
-## 設定步驟(一次過)
+詳細結構睇 [ARCHITECTURE.md](ARCHITECTURE.md)。
 
-### 1. 合併去 main
+## 設定(一次過)
 
-GitHub Actions 嘅排程**只會喺預設分支(main)行**。將呢個分支合併入 main。
+1. **合併入 `main`** — Actions 排程只在預設分支行。
+2. **GitHub repo → Settings → Actions → General → Workflow permissions → Read and write permissions** → Save。
+3. **第一次抓取**:Actions → daily-scrape → Run workflow(可剔 baseline 強制重設基準)。
+   行完會多咗 `public/data/catalog.json` + `history.json`;之後每日自動行。
+4. **Vercel → Add New → Project → Import 呢個 repo**,Framework 自動偵測 Next.js,零設定 Deploy。
+   之後每個資料 commit 自動重新部署。
 
-### 2. 准 Actions 寫入 repo
+## 護歷史規則
 
-GitHub repo → **Settings → Actions → General → Workflow permissions** → 揀
-**Read and write permissions** → Save。
-(工作流檔案入面已經聲明 `permissions: contents: write`,但 repo 層面都要允許。)
+- 以網站產品 id 做唯一識別;貨號(前導零保留)另外記錄。
+- 抄到 0 件 → 即停不寫入(exit 1);件數少過上次一半 → 即停(exit 2)。
+- 舊貨今次冇出現 → 保留記錄唔刪;同一日重行 → 覆寫嗰日。
+- 第一次運行(冇 catalog.json)→ 做基準,唔會將全部貨寫入改價記錄。
 
-### 3. 第一次抓取(基準)
+## 出問題時
 
-GitHub repo → **Actions** → **daily-scrape** → **Run workflow** → 直接 Run。
-行完會多咗 `public/data/catalog.json` + `history.json`(基準,冇改價記錄)。
-
-之後每日香港時間朝早 9 點自動行一次。GitHub 排程唔保證分秒不差,通常會遲幾分鐘,屬正常。
-
-### 4. Vercel deploy
-
-1. Vercel → **Add New → Project** → Import 呢個 GitHub repo。
-2. Framework Preset 會自動偵測 **Next.js**,唔使改任何設定,直接 **Deploy**。
-3. 完成之後,每次 `public/data` 有新 commit,Vercel 會自動重新部署,網頁就係最新資料。
-
-### 5. 完成
-
-打開 Vercel 俾你嘅網址:
-- **📅 每日變化**:時間線形式,每日一張卡 —「冇變化」定「N 項變化」都會記低;可以篩 加價/減價/新貨。
-- **📦 全部貨品**:全部追蹤緊嘅貨,可以搜尋、排序;撳任何一行睇嗰件貨嘅改價歷史。
+Actions → 睇邊步紅 → 落底攞 **scrape-debug** artifact(`page1.png` 網站當時樣、`page1.html`、
+`api-hits.json` 捉到嘅 API、`failure.json` 失敗原因)。逐頁模式冇抄齊通常係網站分頁方式變咗,
+要調 `scraper/extract.mjs` 選擇器。
 
 ## 本地開發
 
 ```bash
-# APP
-npm install
-npm run dev          # http://localhost:3000
-
-# scraper 測試(純邏輯,唔使上網)
-cd scraper && npm install && npm test
-
-# 本地行一次抓取(需要上網 + Chromium)
-npx playwright install chromium
-SCRAPE_BASE_URL=https://store.scout.org.hk node scrape.mjs
+npm install && npm run dev          # APP,http://localhost:3000
+cd scraper && npm install && npm test   # 抓取邏輯單測(唔使上網)
+cd scraper && npx playwright install chromium && node scrape.mjs   # 實抓一次
 ```
 
-環境變數:`SCRAPE_BASE_URL`(測試用假站)、`SCRAPE_MAX_PAGES`、`SCRAPE_PAGE_DELAY_MS`、
-`SCRAPE_BASELINE=1`(強制基準)、`SCRAPE_CATEGORIES=0`(跳過分類掃描)。
+## 已做 / 未做(老實列)
 
-## 出問題時
+**已做**:每日變化時間線、全部貨品表、單件貨改價詳情、示範資料(未有真資料時)、
+護歷史規則、scraper 單測 14 項全過、Next build 全綠、W1 版權三處(meta/頁尾/檔頭註解)、
+雙版號(package.json 1.1.0 ↔ 頁尾 v1.1)、D1 `ARCHITECTURE.md`。
 
-1. GitHub repo → Actions → 睇邊一步紅。
-2. 落到底攞 **scrape-debug** artifact,入面有 `page1.png`(網站當時嘅樣)、`page1.html`、
-   `api-hits.json`(捉到嘅 API)、`failure.json`(失敗原因)。
-3. 常見情況:
-   - **SCRAPED_ZERO** — 網站改版或者連唔上,睇 `page1.png` 就知網站變成點。
-   - **TOO_FEW** — 逐頁模式冇抄齊(網站分頁方式變咗)。可以喺 Actions 手動 Run 多一次;
-     如果持續,拎 debug artifacts 嚟改 `scraper/extract.mjs` 嘅選擇器。
-   - **網站報嘅總數 > 抄到件數** — history 入面嗰日會顯示⚠,唔會靜靜雞當冇事。
+**未做 / 豁免**:
+- G11 圖標(favicon/9 個 PNG)未出 — 未阻塞使用,待做。
+- L1 雙語介面 — `EXCEPTION: L1 — 用戶指定只做繁中、以最簡為先;字串量少,補做成本低,有需要再加英文版+切換掣`。
+- W2 隱形水印 — 本 APP 無生成圖片,不適用(N/A)。
+- 直接用網站 API 抓取 — scraper 已會將捉到嘅 API 寫入 debug artifacts,確認端點後可改為直接重播。
+- 制服籃指數、每件貨價錢走勢圖 — START 列為「之後先考慮」,未做。
 
 ## 資料格式
 
-`catalog.json`:
-
-```json
-{
-  "updatedAt": "2026-12-21T01:03:42Z",
-  "stats": { "scraped": 318, "known": 320, "missingToday": 2, "apiTotal": 318 },
-  "products": [
-    { "id": 2598, "sku": "82823", "name": "香港童軍115周年金屬紀念徽章",
-      "price": 22, "originalPrice": null, "added": "2026-12-21", "lastSeen": "2026-12-21" }
-  ]
-}
-```
-
-`history.json`:
-
-```json
-{
-  "days": [
-    { "date": "2026-12-21", "totalScraped": 318,
-      "changes": [
-        { "id": 1836, "sku": "22104", "name": "童軍短袖反領活動服 (童裝)",
-          "type": "up", "old": 99, "price": 108, "pct": 9.09 },
-        { "id": 2598, "sku": "82823", "name": "香港童軍115周年金屬紀念徽章",
-          "type": "new", "price": 22 }
-      ] }
-  ]
-}
-```
-
-`type`:`up` 加價 / `down` 減價 / `new` 新貨。`old` = 最近一次有記錄嘅價錢(唔一定係上一日)。
-
-## 之後先考慮(未做)
-
-- 直接用網站 API 抓取(抓取器已經會將捉到嘅 API 寫入 debug artifacts,確認端點後可以快好多)
-- 制服籃指數(幼童軍/童軍/領袖各一套,基準日 = 100)
-- 每件貨嘅價錢走勢圖
+`catalog.json`:每件貨 `{id, sku, name, label, categories, price, originalPrice, image, url, added, lastSeen}` + `stats`。
+`history.json`:`days[]` 每日 `{date, scrapedAt, totalScraped, apiTotal, changes[]}`;
+change = `{id, sku, name, type: up|down|new, old, price, pct, originalPrice?}`,
+`old` = 最近一次有記錄嘅價錢(唔一定係上一日)。
