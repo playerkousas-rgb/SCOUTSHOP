@@ -1,26 +1,22 @@
 #!/usr/bin/env node
-// scrape-cdp.mjs — 經 CDP 接上你部機嘅真 Chrome 抓取(真瀏覽器指紋,Cloudflare 當真人)
+// scrape-cdp.mjs v3 — minimal CDP:借 Chrome 個 console fetch,唔碰導航(零自動化訊號)
 //
-// 前提:Chrome 已用 --remote-debugging-port=9222 --user-data-dir=C:\cfchrome 開着
-//   (更新-每日.bat / 更新-全量.bat 會自動帶起;首次可能要你喺彈出嘅 Chrome 內撳一下挑戰盒,之後 profile 乾淨)
+// 前提:Chrome 已開住(帶 --remote-debugging-port=9222 --user-data-dir=C:\cfchrome),
+//       並且有一個 tab 喺 store.scout.org.hk(bat 會自動開;首次可能要撳一下挑戰盒)。
 //
-// 流程:
-//   1. Chrome 內開 /products(真導航,帶齊 cookie)
-//   2. 分類掃描:12 類第 1 頁(頁內 fetch,同源,自動帶 cookie)
-//   3. 已知貨品逐一查詳情頁(catalog 全部 id)
-//   4. FULL=1:even ID 2–2700 掃描,補齊「載入更多」收合嘅貨
-//   5. diff → catalog.json + history.json(bat 之後自動 commit+push)
+// 點解過到 Cloudflare:導航由 Chrome 正常做(bat start chrome / 人手),scraper 淨係
+// Runtime.evaluate(= DevTools console)喺已過挑戰嘅頁入面用 fetch() 攞 HTML。
+// (v1.6 用 Playwright connectOverCDP + goto — 佢接管頁面會注入自動化訊號,CF 即挑戰;已棄用。)
 //
-// 守門:挑戰頁 → 等你喺 Chrome 撳過(90 秒 × 3 次)→ 仍被擋就 exit 1 零寫入;
-//       分類掃描太少 / 詳情失敗太多 → exit 1 零寫入。
+// 流程:分類掃描(12 類第 1 頁)→ 已知貨品逐一查詳情 → (FULL)even ID 2–2700 掃描
+//       → diff → catalog.json + history.json(bat 自動 commit+push)
 //
-// 環境變數:SCRAPE_FULL=1、SCRAPE_BASELINE=1/0(未設 = catalog <120 件時自動基準)、
-//           SCRAPE_DELAY_MS、SCRAPE_MAX_ID、CDP_URL
+// 環境變數:SCRAPE_FULL、SCRAPE_BASELINE、SCRAPE_DELAY_MS、SCRAPE_MAX_ID、CDP_PORT
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { chromium } from "playwright";
+import { CdpTab, findOrCreateTab } from "./cdp-client.mjs";
 import { extractDetail, extractListPage, looksLikeCloudflare } from "./extract-http.mjs";
 import { diffAndMerge, hkToday } from "./diff.mjs";
 
@@ -34,7 +30,7 @@ const BASELINE_ENV = process.env.SCRAPE_BASELINE;
 const DELAY_MS = Number(process.env.SCRAPE_DELAY_MS || 120);
 const MAX_ID = Number(process.env.SCRAPE_MAX_ID || 2700);
 const CONCURRENCY = Number(process.env.SCRAPE_CONCURRENCY || 3);
-const CDP_URL = process.env.CDP_URL || "http://127.0.0.1:9222";
+const CDP_PORT = Number(process.env.CDP_PORT || 9222);
 
 const CATEGORIES = [
   { id: 1, name: "童軍制服", expected: 17 },
@@ -67,94 +63,100 @@ function readJsonIfExists(p) {
   }
 }
 
+// 安裝頁內 fetch helper(一次過):真 Chrome fetch,同源,自動帶 CF clearance cookie
+const INSTALL_FN = `(() => {
+  if (globalThis.__scFetch) return true;
+  globalThis.__scFetch = async (u) => {
+    try {
+      const r = await fetch(u, {
+        headers: { "Accept-Language": "zh-HK,zh-TW;q=0.9" },
+        signal: AbortSignal.timeout(30000),
+      });
+      return { status: r.status, text: await r.text() };
+    } catch (e) {
+      return { status: 0, text: "", error: String((e && e.message) || e) };
+    }
+  };
+  return true;
+})()`;
+
 async function main() {
   mkdirSync(DATA_DIR, { recursive: true });
   const prevCatalog = readJsonIfExists(path.join(DATA_DIR, "catalog.json"));
   const prevHistory = readJsonIfExists(path.join(DATA_DIR, "history.json"));
-
-  // 基準判定:env 優先;未設時,catalog < 120 件(首次/補齊階段)自動做基準
-  const autoBaseline = !prevCatalog?.products?.length || prevCatalog.products.length < 120;
   const forceBaseline =
-    BASELINE_ENV === "1" ? true : BASELINE_ENV === "0" ? false : autoBaseline;
+    BASELINE_ENV === "1"
+      ? true
+      : BASELINE_ENV === "0"
+        ? false
+        : !prevCatalog?.products?.length || prevCatalog.products.length < 120;
 
-  // ---------- 1) 接上 Chrome ----------
-  log("連接 Chrome(CDP):", CDP_URL);
-  let browser;
-  for (let i = 0; i < 10; i++) {
-    try {
-      browser = await chromium.connectOverCDP(CDP_URL);
-      break;
-    } catch (e) {
-      if (i === 9) die(1, "❌ 連唔上 Chrome debug port — 確認 Chrome 已用 --remote-debugging-port=9222 開着(bat 會自動開;手動測試:C:\\cfchrome profile)。", e.message);
-      await new Promise((r) => setTimeout(r, 2000));
-    }
+  // ---------- 1) 接上 Chrome tab ----------
+  log(`連接 Chrome(minimal CDP, port ${CDP_PORT})…`);
+  let targets;
+  try {
+    targets = await (await fetch(`http://127.0.0.1:${CDP_PORT}/json/list`)).json();
+  } catch (e) {
+    die(
+      1,
+      `❌ 連唔上 Chrome debug port ${CDP_PORT}(${e.message})`,
+      "   bat 會自動帶起 Chrome;手動測試(Win+R):",
+      `   chrome --user-data-dir=C:\\cfchrome --remote-debugging-port=9222 "https://store.scout.org.hk/products"`,
+    );
   }
-  const context = browser.contexts()[0] ?? (await browser.newContext());
-  const page = context.pages()[0] ?? (await context.newPage());
+  let target = targets.find((t) => t.type === "page" && (t.url || "").startsWith(BASE));
+  if (!target) {
+    log(`冇現成 tab,開一個:${BASE}/products`);
+    target = await findOrCreateTab(CDP_PORT, `${BASE}/products`);
+  }
+  const tab = await CdpTab.connect(target.webSocketDebuggerUrl);
 
-  // 頁內 fetch helper:同一 origin、自動帶 cookie,真 Chrome 指紋
+  // 等頁面就緒 + 偵測挑戰頁
+  const getState = () =>
+    tab.evaluate(
+      `({ title: document.title, url: location.href, html: document.documentElement.outerHTML })`,
+    );
+  let state = await getState();
+  for (let i = 0; i < 3; i++) {
+    if (!looksLikeCloudflare(state.html).blocked) break;
+    log("⛔ Cloudflare 挑戰頁 — 90 秒俾你喺 Chrome 撳「驗證您是人類」(撳完自動繼續)…");
+    await new Promise((r) => setTimeout(r, 90000));
+    state = await getState();
+  }
+  if (looksLikeCloudflare(state.html).blocked) {
+    die(1, "❌ 挑戰仍未過 — 唔寫入。喺呢個 Chrome 手動行一次商店,之後再行一次。");
+  }
+  log("✅ 頁面就緒:", state.title);
+
+  // 安裝頁內 fetch helper
+  await tab.evaluate(INSTALL_FN);
+
+  // ---------- 2) 頁內 fetch wrapper(挑戰頁自動等) ----------
   const fetchViaPage = async (url, tries = 3) => {
     for (let i = 0; i < tries; i++) {
-      let status = 0;
-      let text = "";
-      let netErr = null;
-      try {
-        const r = await page.evaluate(async (u) => {
-          try {
-            const res = await fetch(u, { headers: { "Accept-Language": "zh-HK,zh-TW;q=0.9" } });
-            return { status: res.status, text: await res.text() };
-          } catch (e) {
-            return { status: 0, text: "", error: String(e) };
-          }
-        }, url);
-        status = r.status;
-        text = r.text ?? "";
-        netErr = r.error ?? null;
-      } catch (e) {
-        netErr = e.message; // evaluate 層面失敗(page 關閉等)
-      }
-      if (netErr && status === 0) {
-        if (i === tries - 1) return { status: 0, html: "", error: netErr };
-        await new Promise((r) => setTimeout(r, 1000));
+      const r = await tab.evaluate(`__scFetch(${JSON.stringify(url)})`, { awaitPromise: true });
+      if (!r || r.error) {
+        if (i === tries - 1) return { status: 0, html: "", error: r?.error ?? "evaluate 失敗" };
+        await new Promise((r2) => setTimeout(r2, 1000));
         continue;
       }
-      const cf = looksLikeCloudflare(text).blocked;
-      if (cf) {
+      if (looksLikeCloudflare(r.text).blocked) {
         log(`⛔ Cloudflare 挑戰頁:${url}`);
-        if (i === tries - 1) return { status, html: text, cf: true };
-        log("   → 90 秒俾你喺彈出嘅 Chrome 視窗撳「驗證您是人類」(自動重試)…");
-        await new Promise((r) => setTimeout(r, 90000));
+        if (i === tries - 1) return { status: r.status, html: r.text, cf: true };
+        log("   → 90 秒俾你喺 Chrome 撳「驗證您是人類」…");
+        await new Promise((r2) => setTimeout(r2, 90000));
         continue;
       }
-      return { status, html: text, cf: false };
+      return { status: r.status, html: r.text, cf: false };
     }
   };
-
-  // ---------- 2) 真導航入站(帶起 cookie) ----------
-  log("Chrome 導航:", `${BASE}/products`);
-  try {
-    await page.goto(`${BASE}/products`, { waitUntil: "domcontentloaded", timeout: 60000 });
-  } catch (e) {
-    die(1, "❌ Chrome 導航失敗:", e.message);
-  }
-  const navTitle = await page.title();
-  log("頁面標題:", navTitle);
-  if (looksLikeCloudflare(await page.content()).blocked) {
-    log("⛔ 見到挑戰頁 — 90 秒俾你撳(撳完自動繼續)…");
-    await new Promise((r) => setTimeout(r, 90000));
-    if (looksLikeCloudflare(await page.content()).blocked) {
-      die(1, "❌ 挑戰仍未過 — 唔寫入。再行一次;若持續,喺呢個 Chrome 手動行一次商店再試。");
-    }
-  }
 
   // ---------- 3) 分類掃描 ----------
   log("=== 分類掃描(12 類第 1 頁) ===");
   const catProducts = new Map(); // id → {product, categories:Set}
   const addFromList = (html, catName) => {
     const { products } = extractListPage(html);
-    let n = 0;
     for (const p of products) {
-      n++;
       const ex = catProducts.get(p.id);
       if (ex) {
         if (catName) ex.categories.add(catName);
@@ -163,7 +165,7 @@ async function main() {
         catProducts.set(p.id, { product: p, categories: catName ? new Set([catName]) : new Set() });
       }
     }
-    return n;
+    return products.length;
   };
 
   const mainList = await fetchViaPage(`${BASE}/products`);
@@ -180,8 +182,7 @@ async function main() {
       log(`分類 ${cat.id} ${cat.name}:HTTP ${r.status}(跳過)`);
       continue;
     }
-    const n = addFromList(r.html, cat.name);
-    log(`分類 ${cat.id} ${cat.name}(應 ${cat.expected}):頁 1 見到 ${n} 件`);
+    log(`分類 ${cat.id} ${cat.name}(應 ${cat.expected}):頁 1 見到 ${addFromList(r.html, cat.name)} 件`);
     await new Promise((r2) => setTimeout(r2, DELAY_MS));
   }
   log(`分類掃描合計:${catProducts.size} 件唔重複`);
@@ -240,13 +241,13 @@ async function main() {
         }
         if (r && r.cf) sweepCf = true;
         if (done % 100 === 0) log(`掃描進度 ${done}/${unknownIds.length}(新發現 ${sweepOk})`);
-        if (sweepCf) return; // 其他 worker 見到都會停
+        if (sweepCf) return;
         await new Promise((r2) => setTimeout(r2, DELAY_MS));
       }
     };
     await Promise.all(Array.from({ length: CONCURRENCY }, workerSweep));
     if (sweepCf) {
-      die(1, `❌ 全量掃描被挑戰頁擋住(進度 ${done}/${unknownIds.length})— 唔寫入,保護歷史。再行一次會由頭再掃;若持續,喺 Chrome 手動行一次商店。`);
+      die(1, `❌ 全量掃描被挑戰頁擋住(進度 ${done}/${unknownIds.length})— 唔寫入,保護歷史。再行一次;若持續,喺 Chrome 手動行一次商店。`);
     }
     log(`全量掃描:新發現 ${sweepOk} 件,總共 ${detailMap.size} 件`);
     if (detailMap.size < EXPECTED_TOTAL * 0.8) {
@@ -325,7 +326,6 @@ async function main() {
   if (result.missingToday > 0) {
     log(`ℹ️ ${result.missingToday} 件舊貨今次冇出現(記錄保留)。`);
   }
-  log("Chrome 保持開住,唔使理。");
 }
 
 main().catch((e) => {

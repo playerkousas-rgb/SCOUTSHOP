@@ -1,14 +1,11 @@
 {
   "name": "scoutshop-scraper",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
   "type": "module",
-  "description": "抓取 store.scout.org.hk 價錢 — CDP 模式借用你嘅真 Chrome(過 Cloudflare);抽取/比對邏輯零依賴",
+  "description": "抓取 store.scout.org.hk 價錢 — minimal CDP 借用真 Chrome 個 console(過 Cloudflare,唔碰導航);全部零依賴",
   "scripts": {
     "scrape": "node scrape-cdp.mjs",
     "test": "node --test test/extract-http.test.mjs test/diff.test.mjs"
-  },
-  "dependencies": {
-    "playwright": "^1.66.1"
   }
 }

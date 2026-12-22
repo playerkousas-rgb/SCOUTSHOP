@@ -13,10 +13,8 @@
 
 ```
 store.scout.org.hk(資料來源)
-      │  scraper/(CDP 借用站長真 Chrome;雙撳 .bat 或 schtasks 09:00 自動)
-      │    1. 分類掃描(12 類第 1 頁;件數基準:用戶 2026-12-21 核實 = 144 件)
-      │    2. 已知貨品逐一查詳情頁(收合貨都查到最新價)
-      │    3. 更新-全量.bat:even ID 2–2700 詳情頁掃描,補齊「載入更多」收合嘅貨
+      │  scraper/(minimal CDP:Runtime.evaluate 借真 Chrome console fetch;雙撳 .bat 或 schtasks 09:00 自動)
+      │    導航由 Chrome 正常做(bat 直接開商店 URL)— scraper 唔碰導航,零自動化訊號
       │    挑戰頁出現 → 自動等 90 秒俾站長撳(×3);仍擋 → exit 1 零寫入
       ▼
 public/data/catalog.json(累積目錄:每件貨最新價/貨號/第一次見到/最近出現)
@@ -30,7 +28,8 @@ next build(靜態匯出 out/)→ Vercel
 
 **權限模型**:公眾 = 唯讀(睇 + 今日價格 + 下載基準線資料對比);站長部機 = 唯一寫入者。
 GitHub Actions 已判死(headless 瀏覽器 + 純 Node fetch 都被 CF 挑戰;runner IP 首請求即擋)。
-CDP 模式借用真 Chrome = 真瀏覽器指紋,CF 當真人;clearance cookie 留喺 C:\cfchrome profile。
+Playwright connectOverCDP + goto 實測亦被挑戰(接管頁面注入自動化訊號)— v1.7 改 minimal CDP:
+淨係 Runtime.evaluate(= DevTools console 同款)喺已過挑戰嘅頁面 fetch;clearance cookie 留喺 C:\cfchrome profile。
 
 ## 入口
 
@@ -54,7 +53,8 @@ CDP 模式借用真 Chrome = 真瀏覽器指紋,CF 當真人;clearance cookie �
 | `components/SinceOrigin.tsx` | 原點至今:日期軸+日期選擇器揀日;全歷史事件重放 `priceAt(date)` 計任何一日嘅價,淨變化表 |
 | `components/ProductDetail.tsx` | 單件貨改價記錄 modal(Esc/點背景關閉) |
 | `lib/types.ts` | JSON 資料形狀 + 顯示格式化 |
-| `scraper/scrape-cdp.mjs` | 抓取編排(CDP 借真 Chrome):分類掃描→已知貨詳情檢查→(FULL)ID 掃描;挑戰頁等 90 秒;核數對照 144 |
+| `scraper/cdp-client.mjs` | 零依賴 minimal CDP client(WebSocket + Runtime.evaluate,唔碰 Page/Emulation domain) |
+| `scraper/scrape-cdp.mjs` | 抓取編排(minimal CDP,evaluate-only):分類掃描→已知貨詳情檢查→(FULL)ID 掃描;挑戰頁等 90 秒;核數對照 144 |
 | `scraper/extract-http.mjs` | 純字串抽取:詳情頁(名/貨號/規格/價)、列表卡(合併圖連結+名連結)、CF/無效頁偵測 |
 | `scraper/diff.mjs` | 純比對/合併/保護邏輯(單測覆蓋) |
 | `scraper/更新-每日.bat` / `更新-全量.bat` | 站長雙撳入口:自動開 Chrome(專用 profile + debug port)→ 抓 → 自動 commit+push |
@@ -65,7 +65,8 @@ CDP 模式借用真 Chrome = 真瀏覽器指紋,CF 當真人;clearance cookie �
 - **站長本機(Windows)**:唯一寫入者。`更新-每日.bat`(分類+已知貨,3–6 分鐘)、
   `更新-全量.bat`(+ even ID 2–2700 掃描,10–25 分鐘);schtasks 每日 09:00 自動;bat 自動帶起 Chrome。
 - **Cloudflare 事實(2026-12-21)**:headless 瀏覽器被挑戰;GitHub runner IP 首請求即擋;
-  站長本機純 Node fetch 亦被挑戰(TLS 指紋)。唯一通過 = 真瀏覽器 → CDP 模式。
+  站長本機純 Node fetch 亦被挑戰(TLS 指紋);Playwright attach+navigate 被挑戰(自動化訊號)。
+  唯一通過 = 真瀏覽器正常導航 + evaluate-only 抓取(minimal CDP)。
 - **Vercel**:純靜態托管,零 runtime 依賴;收到資料 push 自動重部署。公眾唯讀。
 
 ## 護歷史規則(scraper/diff.mjs)
