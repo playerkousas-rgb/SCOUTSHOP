@@ -2,11 +2,12 @@
 chcp 65001 >nul
 title 童軍價錢追蹤 - 每日更新
 cd /d "%~dp0.."
+setlocal enabledelayedexpansion
 
 echo ==================================================
 echo  童軍價錢追蹤 — 每日更新(經你嘅 Chrome,過 Cloudflare)
 echo  分類掃描 + 全部已知貨品逐一查最新價,約 3-6 分鐘
-echo  會自動開一個 Chrome 視窗(專用 profile,唔好閂佢)
+echo  會開一個 Chrome 視窗(專用 profile);見到挑戰頁就撳一下盒
 echo ==================================================
 echo.
 
@@ -14,11 +15,6 @@ where node >nul 2>nul
 if errorlevel 1 (
   echo [X] 搵唔到 Node.js — 去 https://nodejs.org 安裝 LTS 版後再雙撳。
   pause & exit /b 1
-)
-
-if not exist "scraper\node_modules" (
-  echo [i] 第一次行,安裝 scraper 依賴(一次過,約 1 分鐘)…
-  pushd scraper && npm install --no-audit --no-fund && popd
 )
 
 set "CHROME="
@@ -30,16 +26,32 @@ if not defined CHROME (
   pause & exit /b 1
 )
 
-echo [i] 帶起 Chrome(專用 profile C:\cfchrome)…
-start "ChromeCF" /min "%CHROME%" --user-data-dir=C:\cfchrome --remote-debugging-port=9222 --no-first-run --no-default-browser-check
-timeout /t 6 /nobreak >nul
+curl -s -m 2 http://127.0.0.1:9222/json/version >nul 2>&1
+if errorlevel 1 (
+  echo [i] 帶起 Chrome(專用 profile C:\cfchrome,直接開商店頁)…
+  start "ChromeCF" "%CHROME%" --user-data-dir=C:\cfchrome --remote-debugging-port=9222 --no-first-run --no-default-browser-check "https://store.scout.org.hk/products"
+  set /a tries=0
+  :waitport
+  timeout /t 2 /nobreak >nul
+  curl -s -m 2 http://127.0.0.1:9222/json/version >nul 2>&1
+  if errorlevel 1 (
+    set /a tries+=1
+    if !tries! geq 15 (
+      echo [X] Chrome debug port 開唔着。
+      echo     手動測試^(Win+R^):"%CHROME%" --user-data-dir=C:\cfchrome --remote-debugging-port=9222 "https://store.scout.org.hk/products"
+      echo     ^(通常係仲有 Chrome 程序行緊 — 工作管理員結束晒所有 chrome.exe 再試^)
+      pause & exit /b 1
+    )
+    goto waitport
+  )
+)
 
 node scraper\scrape-cdp.mjs
 if errorlevel 1 (
   echo.
   echo [X] 抓取失敗 — 資料冇寫入,冇嘢會上載。
-  echo     如果上面有「Cloudflare 挑戰頁」:喺 Chrome 視窗撳一下「驗證您是人類」,
-  echo     之後再雙撳呢個 bat(過咗一次之後通常永久乾淨)。
+  echo     如果上面有「Cloudflare 挑戰頁」:喺 Chrome 撳一下「驗證您是人類」,
+  echo     過咗一次之後通常永久乾淨,之後再雙撳就全自動。
   pause
   exit /b 1
 )

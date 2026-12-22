@@ -237,7 +237,7 @@ export default function TrackerApp({
       )}
 
       <footer className="mt-10 border-t border-slate-200 pt-3 text-xs text-slate-400">
-        <p>© SCOUT SYSTEM · COPYRIGHT SCOUT SYSTEM · 童軍價錢追蹤 v1.6</p>
+        <p>© SCOUT SYSTEM · COPYRIGHT SCOUT SYSTEM · 童軍價錢追蹤 v1.7</p>
         <p className="mt-1">
           下載基準線資料(只讀,用嚟自己對比):
           <button

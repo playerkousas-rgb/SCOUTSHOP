@@ -1,4 +1,4 @@
-# 童軍價錢追蹤 v1.6 · © SCOUT SYSTEM
+# 童軍價錢追蹤 v1.7 · © SCOUT SYSTEM
 
 監察香港童軍物品供應社每一件貨嘅價錢變化:逐件貨、逐日記錄,邊件加價一目了然。
 資料來源:https://store.scout.org.hk/
@@ -21,8 +21,9 @@
 
 ```
 站長部機 Windows(雙撳 .bat,或 schtasks 每日 09:00 自動)
-→ 自動帶起 Chrome(專用 profile C:\cfchrome + debug port 9222)
-→ scraper 經 CDP 借用真 Chrome 抓 store.scout.org.hk(真瀏覽器指紋,Cloudflare 當真人)
+→ 自動帶起 Chrome(專用 profile C:\cfchrome + debug port 9222),直接開商店頁(正常導航)
+→ scraper 用 minimal CDP(Runtime.evaluate = DevTools console 同款,零自動化訊號)
+   借 Chrome 個 console fetch 抓 store.scout.org.hk,自動帶 CF clearance cookie
    1. 分類掃描(12 類第 1 頁;件數基準已核實)
    2. 已知貨品逐一查詳情頁(收合貨都查到最新價)
    3. 更新-全量.bat 額外:even ID 2–2700 掃描,補齊收合貨,自動核數 144
@@ -50,7 +51,7 @@ runner IP 首個請求即擋)— 排程已移除,工作流留做後備,失敗零
    git pull
    ```
 3. **首次全量補齊**:雙撳 **`scraper\更新-全量.bat`** — 會自動開一個 Chrome(專用 profile C:\cfchrome,
-   會 minimized),抓完自動 commit+push。**如果彈出 Cloudflare「驗證您是人類」,喺 Chrome 撳一下佢** —
+   直接開商店頁),抓完自動 commit+push。**如果彈出 Cloudflare「驗證您是人類」,喺 Chrome 撳一下佢** —
    過咗之後 clearance 留喺 profile,以後幾乎唔會再問。catalog <120 件時自動做基準,唔會產生假「新貨」記錄。
 4. **Vercel 已駁就不用理** — 每次 push 自動重新部署。
 5. **(可選,每日全自動)**:以系統管理員開 CMD:
@@ -64,7 +65,8 @@ runner IP 首個請求即擋)— 排程已移除,工作流留做後備,失敗零
 - **`scraper\更新-全量.bat`** — 10–25 分鐘:額外掃 even ID 2–2700,補齊/核數 144。首次 + 每週一次。
 
 兩個掣都係:抓完 → 有變化先 commit+push → Vercel 幾分鐘後自動更新;冇變化就唔會上載。
-Chrome 會 minimized 開住,唔使理佢;排程唔使 Chrome 事先開好,bat 會自己帶起。
+Chrome 開住唔使理佢;排程唔使 Chrome 事先開好,bat 會自己帶起。
+**注意**:行 .bat 嗰陣唔好開住你日常嗰個 Chrome — debug port 要冇任何 Chrome 行緊先開得到(行完再開返)。
 
 ## 護歷史規則
 
@@ -78,8 +80,9 @@ Chrome 會 minimized 開住,唔使理佢;排程唔使 Chrome 事先開好,bat �
 雙撳 .bat 之後視窗會留低,睇最後幾行:
 - **Cloudflare 挑戰頁 → 等 90 秒** — 腳本會暫停等你喺彈出嘅 Chrome 撳「驗證您是人類」,撳完自動繼續;
   過一次之後 clearance 留喺 C:\cfchrome profile,以後幾乎唔會再問。
-- **連唔上 Chrome debug port** — 確認有 Chrome;bat 會自動帶起,手動測試:
-  `chrome --user-data-dir=C:\cfchrome --remote-debugging-port=9222`
+- **Chrome debug port 開唔着** — 通常係仲有 Chrome 程序行緊(port 要冇 Chrome 行緊先開得到):
+  工作管理員結束晒所有 chrome.exe 再雙撳;手動測試(Win+R):
+  `chrome --user-data-dir=C:\cfchrome --remote-debugging-port=9222 "https://store.scout.org.hk/products"`
 - **分類掃描 < 40 件 / 詳情失敗 > 20%**(exit 1)— 網站結構變咗或者被限流;影低視窗內容再對照
   `scraper/test/extract-http.test.mjs` 改選擇器。
 - **件數 ≠ 144 警告** — 網站加咗貨(145)或者落架(143):系統自動處理(新貨記事件/落架保留記錄),人手對返分類頁核實就得。
@@ -97,15 +100,17 @@ scraper\更新-全量.bat               # Windows:全量更新(雙撳)
 ## 已做 / 未做(老實列)
 
 **已做**:每日變化時間線、全部貨品表、單件貨改價詳情、原點至今(日期軸撳日+日期選擇器)、
-**CDP 抓取器 v3(借用真 Chrome 過 Cloudflare;分類+已知貨+全量 ID 掃描;挑戰頁自動等 90 秒俾你撳;核數對照 144)**、
+**minimal CDP 抓取器 v3(導航由 Chrome 正常做;scraper 淨係 Runtime.evaluate 借 console fetch,零自動化訊號;
+分類+已知貨+全量 ID 掃描;挑戰頁自動等 90 秒俾你撳;核數對照 144)**、
 86 件真實基準(2026-12-21,部分;全量目標 144)、**站長本機制(.bat 雙撳自動開 Chrome + schtasks;公眾唯讀)**、
 **今日價格掣(快照 + 今日全站價格表 CSV)**、**基準線資料下載(CSV/JSON)**、
 護歷史規則(145 新貨記事件/143 落架保留)、scraper 單測 15 項全過、Next build 全綠、
-W1 版權三處(meta/頁尾/檔頭註解)、雙版號(package.json 1.6.0 ↔ 頁尾 v1.6)、D1 `ARCHITECTURE.md`。
+W1 版權三處(meta/頁尾/檔頭註解)、雙版號(package.json 1.7.0 ↔ 頁尾 v1.7)、D1 `ARCHITECTURE.md`。
 
 **未做 / 待驗證(老實列)**:
-- **首次全量(144 件)** — 等站長部機行一次「更新-全量.bat」;CDP 模式喺真機未跑過,第一次跑可能要細調。
-- **Chrome CDP 過 CF** — 理論上真 Chrome 指紋必過;實測留待首次運行,失敗會零寫入。
+- **首次全量(144 件)** — 等站長部機行一次「更新-全量.bat」;第一次跑可能要細調。
+- **minimal CDP 過 CF** — v1.6 用 Playwright attach+navigate 實測被挑戰(接管頁面注入自動化訊號);
+  v1.7 改 evaluate-only 待真機驗證;失敗會零寫入。
 - G11 圖標(favicon/9 個 PNG)未出 — 待做。
 - L1 雙語介面 — `EXCEPTION: L1 — 用戶指定只做繁中、以最簡為先;字串量少,補做成本低,有需要再加英文版+切換掣`。
 - W2 隱形水印 — 本 APP 無生成圖片,不適用(N/A)。
